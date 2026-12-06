@@ -1,0 +1,17 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration></ItemGroup>
+ <PropertyGroup Label="Globals"><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/>
+ <PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+ <PropertyGroup><OutDir>$(MSBuildThisFileDirectory)..\..\artifacts\tests\platform-name\</OutDir><IntDir>$(OutDir)obj\</IntDir><DetoursSource>$(MSBuildThisFileDirectory)..\..\plugin\StormBreaker\StormMemPoolFix\Dependencies\Detours\src\</DetoursSource></PropertyGroup>
+ <ItemDefinitionGroup><ClCompile><LanguageStandard>stdcpp17</LanguageStandard><ExceptionHandling>Sync</ExceptionHandling><RuntimeLibrary>MultiThreaded</RuntimeLibrary><Optimization>Disabled</Optimization><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions><AdditionalIncludeDirectories>$(DetoursSource);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories><PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>User32.lib;%(AdditionalDependencies)</AdditionalDependencies></Link></ItemDefinitionGroup>
+ <ItemGroup>
+  <ClCompile Include="PlatformPlayerNameTests.cpp"/>
+  <ClCompile Include="..\..\dllloader\dllloader\PlatformPlayerNamePlugin.cpp"><PreprocessorDefinitions>PLATFORM_PLAYER_NAME_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+  <ClCompile Include="third_party\lua53\*.c" Exclude="third_party\lua53\lua.c;third_party\lua53\luac.c"/>
+  <ClCompile Include="$(DetoursSource)detours.cpp"/>
+  <ProjectReference Include="..\..\dllloader\dllloader\PlatformPlayerName.vcxproj"><Project>{F10D5C12-6B6C-4B5F-8498-A002346EC5AC}</Project><LinkLibraryDependencies>false</LinkLibraryDependencies><GlobalPropertiesToRemove>OutDir;IntDir</GlobalPropertiesToRemove></ProjectReference>
+ </ItemGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+</Project>

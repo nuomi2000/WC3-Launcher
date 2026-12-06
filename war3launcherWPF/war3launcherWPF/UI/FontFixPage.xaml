@@ -1,0 +1,34 @@
+<UserControl x:Class="war3launcherWPF.FontFixPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Loaded="Page_Loaded">
+ <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></UserControl.Resources>
+ <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <StackPanel Margin="0,0,0,16"><TextBlock Text="疊字修復" FontSize="24" FontWeight="SemiBold"/><TextBlock Text="調整遊戲視窗以重新繪製文字，並即時預覽目前作用中的遊戲字樣。切換頁面後，定時修復與快捷鍵仍會運作。" Style="{StaticResource Caption}" Margin="0,6,0,0"/></StackPanel>
+ <ScrollViewer x:Name="contentScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,8,0">
+ <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+ <ContentControl Content="修復工具" Tag="&#xE90F;" Style="{StaticResource SectionHeader}"/>
+ <WrapPanel><Button x:Name="repairButton" Content="立即修復" Click="Repair_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,6"/><Button Content="視窗與滑鼠設定" Click="Common_Click" Margin="0,0,8,6"/><Button Content="停止修復" Click="Stop_Click" Margin="0,0,0,6"/></WrapPanel>
+ <TextBlock Text="短暫觸發重新繪製，保留目前視窗大小與模式（遊戲需已開啟且未最小化）。遊戲內亦內建 F7 單鍵刷新視窗，此頁額外提供定時自動修復與自訂組合鍵。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+ </StackPanel></Border>
+ <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+ <ContentControl Content="目前遊戲字體即時字樣預覽" Tag="&#xE8D2;" Style="{StaticResource SectionHeader}"/>
+ <TextBlock x:Name="activeGameFontLabelText" Text="目前遊戲字體：萬國字體（SodaFat.mix 內置萬國字體）" Style="{StaticResource Caption}" Margin="0,0,0,8"/>
+ <Border Background="#FF1C2331" CornerRadius="8" Padding="12,10">
+  <TextBlock x:Name="activeGameFontSampleText" Text="魔獸爭霸 III · 暴擊 +99999 · Lv.100 ABC" Foreground="#FFF3F6FB" FontSize="16" TextWrapping="Wrap"/>
+ </Border>
+ </StackPanel></Border>
+ <StackPanel x:Name="settingsEditor">
+ <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+ <ContentControl Content="自動修復與快捷鍵" Tag="&#xE916;" Style="{StaticResource SectionHeader}"/>
+ <DockPanel Margin="0,0,0,12"><TextBox x:Name="timerIntervalBox" DockPanel.Dock="Right" Width="100" Text="{Binding TimerInterval, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" LostKeyboardFocus="TimerIntervalBox_LostKeyboardFocus" AutomationProperties.Name="修復間隔秒數"/><TextBlock DockPanel.Dock="Right" Text="間隔（秒）" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="12,0"/><CheckBox Content="定時修復（僅在遊戲前景時）" IsChecked="{Binding UseTimer}" Click="UseTimer_Click" VerticalAlignment="Center"/></DockPanel>
+ <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+ <StackPanel Margin="0,0,12,0"><CheckBox Content="啟用修復快捷鍵" IsChecked="{Binding UseHotKey}" Margin="0,0,0,8"/><TextBox Text="{Binding FixKeyText, UpdateSourceTrigger=PropertyChanged}" GotKeyboardFocus="BeginKeyEdit" PreviewKeyDown="CaptureKey" AutomationProperties.Name="修復快捷鍵"/></StackPanel>
+ <StackPanel Grid.Column="1"><TextBlock Text="顯示此頁的快捷鍵（可留空）" Style="{StaticResource Caption}" MinHeight="20" Padding="0,2,0,0" Margin="0,0,0,8"/><TextBox Text="{Binding ShowKeyText, UpdateSourceTrigger=PropertyChanged}" GotKeyboardFocus="BeginKeyEdit" PreviewKeyDown="CaptureKey" AutomationProperties.Name="顯示頁面快捷鍵"/></StackPanel>
+ </Grid>
+ <TextBlock Text="輸入例如 Alt+Shift+D、Ctrl+F1。定時修復開關與秒數變更後實時生效；修改快捷鍵後按「保存並啟用」套用。" Style="{StaticResource Caption}" Margin="0,10,0,0"/>
+ <TextBlock x:Name="hotkeyStatus" Text="首次進入此頁後啟用" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+ </StackPanel></Border>
+ <TextBlock Text="適用於 1.24e / 1.26a / 1.27a / 1.27b / 1.28f 視窗或無邊框模式" Style="{StaticResource Caption}" Margin="0,0,0,8"/>
+ </StackPanel>
+ </StackPanel></ScrollViewer>
+ <Border Grid.Row="2" Style="{StaticResource StatusBarCard}" Margin="0,10,0,0"><DockPanel><Button x:Name="saveButton" DockPanel.Dock="Right" Content="保存並啟用" Click="Save_Click" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0"/><TextBlock x:Name="statusText" Text="就緒 · 首次進入此頁後啟用設定" TextWrapping="Wrap" VerticalAlignment="Center"/></DockPanel></Border>
+ </Grid>
+</UserControl>

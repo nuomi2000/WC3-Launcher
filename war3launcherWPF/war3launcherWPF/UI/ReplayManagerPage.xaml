@@ -1,0 +1,172 @@
+<UserControl x:Class="war3launcherWPF.ReplayManagerPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Loaded="Page_Loaded">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+            <StackPanel Margin="0,0,0,16">
+                <TextBlock Text="錄像管理" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="自動解析與增量快取 .w3g／平台 .nwg 錄像（地圖名稱、遊戲版本、對戰時長、玩家 APM／離開時間與聊天紀錄），支援一鍵重播與格式轉換。" Style="{StaticResource Caption}" Margin="0,6,0,0" />
+            </StackPanel>
+            <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,14">
+                <WrapPanel>
+                    <Button x:Name="refreshReplaysButton" Content="重新整理" Click="Refresh_Click" Margin="0,4,8,4" />
+                    <Button x:Name="playSelectedReplayButton" Content="播放錄像" Click="PlaySelected_Click" Style="{StaticResource PrimaryButton}" IsEnabled="False" Margin="0,4,8,4" ToolTip="啟動魔獸爭霸 III 並透過 -loadfile 播放選取的錄像" />
+                    <Button x:Name="exportW3gButton" Content="轉為標準 .w3g" Click="ExportW3g_Click" IsEnabled="False" Margin="0,4,8,4" ToolTip="將選取的平台 .nwg 錄像剝離外殼並匯出為標準魔獸 .w3g 錄像檔" />
+                    <Button x:Name="renameReplayButton" Content="重新命名" Click="RenameReplay_Click" IsEnabled="False" Margin="0,4,8,4" />
+                    <Button x:Name="batchSmartRenameButton" Content="批次智慧命名" Click="BatchSmartRename_Click" Margin="0,4,8,4" ToolTip="將目前篩選清單內的錄像依「日期_地圖名_主機玩家_時長」格式自動整理命名（自動略過 LastReplay）" />
+                    <Button x:Name="copyBattleReportButton" Content="複製對戰戰報" Click="CopyBattleReport_Click" IsEnabled="False" Margin="0,4,8,4" ToolTip="將選取錄像的勝敗推斷、玩家平均／峰值 APM、操作組成與關鍵指令整理為 Markdown 戰報複製至剪貼簿" />
+                    <Button x:Name="openReplayDirButton" Content="開啟錄像資料夾" Click="OpenFolder_Click" Margin="0,4,8,4" />
+                    <Button x:Name="deleteReplayButton" Content="刪除" Click="DeleteReplay_Click" IsEnabled="False" Margin="0,4,12,4" />
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,10,4">
+                        <TextBlock Text="來源：" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <ComboBox x:Name="replayFilterBox" Width="146" SelectedIndex="0" SelectionChanged="Filter_Changed" AutomationProperties.Name="錄像來源篩選">
+                            <ComboBoxItem Content="全部錄像" />
+                            <ComboBoxItem Content="自動歸檔 (WHReplay)" />
+                            <ComboBoxItem Content="最新場次 (LastReplay)" />
+                            <ComboBoxItem Content="平台錄像 (.nwg)" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,4">
+                        <TextBlock Text="搜尋：" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBox x:Name="replaySearchBox" Width="168" TextChanged="Search_TextChanged" AutomationProperties.Name="搜尋錄像" />
+                    </StackPanel>
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="284" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource ListCard}">
+                <ListView x:Name="replayListView" SelectionMode="Single" Margin="0" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectionChanged="ReplayList_SelectionChanged" MouseDoubleClick="ReplayList_DoubleClick">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="檔案名稱" Width="180" DisplayMemberBinding="{Binding FileName}" />
+                            <GridViewColumn Header="地圖名稱" Width="155" DisplayMemberBinding="{Binding CleanMapName}" />
+                            <GridViewColumn Header="版本" Width="68" DisplayMemberBinding="{Binding VersionText}" />
+                            <GridViewColumn Header="時長" Width="68" DisplayMemberBinding="{Binding DurationText}" />
+                            <GridViewColumn Header="玩家陣容" Width="170" DisplayMemberBinding="{Binding PlayersSummary}" />
+                            <GridViewColumn Header="修改時間" Width="126" DisplayMemberBinding="{Binding LastWriteText}" />
+                        </GridView>
+                    </ListView.View>
+                    <ListView.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="playReplayMenuItem" Header="播放此錄像" Click="PlaySelected_Click" />
+                            <MenuItem x:Name="revealReplayMenuItem" Header="在檔案總管中顯示" Click="RevealSelected_Click" />
+                            <MenuItem x:Name="renameReplayMenuItem" Header="重新命名錄像" Click="RenameReplay_Click" />
+                            <MenuItem x:Name="exportW3gMenuItem" Header="轉存為標準 .w3g…" Click="ExportW3g_Click" IsEnabled="False" />
+                            <Separator />
+                            <MenuItem x:Name="deleteReplayMenuItem" Header="刪除錄像" Click="DeleteReplay_Click" />
+                        </ContextMenu>
+                    </ListView.ContextMenu>
+                </ListView>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="12">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock Text="錄像詳情" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,8" />
+                        <Border Background="#FF1C2331" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock x:Name="detailMapTitleText" Text="尚未選取錄像" Foreground="#FFF3F6FB" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap" />
+                                <TextBlock x:Name="detailRoomText" Text="房間：—" Foreground="#FFAEBBD0" FontSize="11.5" Margin="0,4,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                        <UniformGrid Columns="2" Margin="0,0,0,8">
+                            <StackPanel Margin="0,0,6,6">
+                                <TextBlock Text="遊戲版本" Style="{StaticResource Caption}" />
+                                <TextBlock x:Name="detailVersionText" Text="—" FontWeight="SemiBold" FontSize="12.5" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,6">
+                                <TextBlock Text="遊戲時長" Style="{StaticResource Caption}" />
+                                <TextBlock x:Name="detailDurationText" Text="—" FontWeight="SemiBold" FontSize="12.5" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="地圖路徑" Style="{StaticResource Caption}" />
+                        <TextBlock x:Name="detailMapPathText" Text="—" FontSize="11.5" TextWrapping="Wrap" Margin="0,2,0,4" />
+                        <TextBlock x:Name="detailMapStatusText" Text="" FontSize="11" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,6" />
+                        <Button x:Name="stageReplayMapButton" Content="一鍵補齊對應路徑地圖" Click="StageReplayMap_Click" Visibility="Collapsed" HorizontalAlignment="Left" Padding="8,3" MinHeight="24" FontSize="11.5" Margin="0,0,0,10" ToolTip="從本機 Maps 其他子資料夾複製同名地圖至錄像要求的精確路徑，解決重播找不到地圖的問題" />
+
+                        <DockPanel Margin="0,0,0,4">
+                            <TextBlock x:Name="detailOutcomeText" DockPanel.Dock="Right" Text="—" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="參戰玩家（含 APM 與離開時間）" Style="{StaticResource Caption}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="6" Padding="6" Margin="0,0,0,8" MinHeight="64" MaxHeight="184">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ItemsControl x:Name="detailPlayersList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="#FFEEF2F7" BorderThickness="0,0,0,1" Padding="0,3,0,4">
+                                                <StackPanel>
+                                                    <DockPanel>
+                                                        <Border DockPanel.Dock="Right" Background="#FFEAF3FF" CornerRadius="4" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding ApmDisplay}" Foreground="#FF1B5EBE" FontSize="10.5" FontWeight="SemiBold" />
+                                                        </Border>
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="11.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                                    </DockPanel>
+                                                    <DockPanel Margin="0,2,0,0">
+                                                        <TextBlock DockPanel.Dock="Right" Text="{Binding OutcomeDisplay, Mode=OneWay}" Foreground="{StaticResource MutedBrush}" FontSize="10.5" Margin="6,0,0,0" />
+                                                        <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="10.5">
+                                                            <Run Text="{Binding TeamDisplay, Mode=OneWay}" />
+                                                            <Run Text=" · " />
+                                                            <Run Text="{Binding Race, Mode=OneWay}" />
+                                                        </TextBlock>
+                                                    </DockPanel>
+                                                    <TextBlock Text="{Binding ActionBreakdownDisplay, Mode=OneWay}" Foreground="#FF5A657C" FontSize="10" Margin="0,1,0,0" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+
+                        <Border x:Name="apmChartBorder" Background="#FF1C2331" CornerRadius="8" Padding="8,6" Margin="0,0,0,10" Visibility="Collapsed">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,4">
+                                    <TextBlock x:Name="apmPeakLabel" DockPanel.Dock="Right" Text="峰值 — APM" Foreground="#FF9AA8BC" FontSize="10.5" />
+                                    <TextBlock Text="每分鐘 APM 操作曲線" Foreground="#FFF3F6FB" FontSize="11" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <Canvas x:Name="apmChartCanvas" Height="72" HorizontalAlignment="Stretch" ClipToBounds="True" SizeChanged="ApmChartCanvas_SizeChanged" />
+                                <WrapPanel x:Name="apmLegendPanel" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="聊天紀錄預覽與指令過濾" Style="{StaticResource Caption}" Margin="0,0,0,4" />
+                        <WrapPanel Margin="0,0,0,6" VerticalAlignment="Center">
+                            <TextBox x:Name="chatSearchBox" Width="116" FontSize="11.5" Padding="6,2" Margin="0,0,6,4" TextChanged="ChatSearch_TextChanged" ToolTip="篩選聊天關鍵字或玩家名稱" AutomationProperties.Name="搜尋錄像聊天內容" />
+                            <CheckBox x:Name="chatCommandsOnlyBox" Content="僅指令／密碼" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,0,4" Checked="ChatFilter_Changed" Unchecked="ChatFilter_Changed" ToolTip="僅顯示遊戲內輸入的 -save / -load / 隱藏英雄密碼或禮包碼" />
+                            <Button x:Name="copyChatButton" Content="複製聊天" Click="CopyChat_Click" Padding="7,2" MinHeight="22" FontSize="11" Margin="0,0,5,2" />
+                            <Button x:Name="saveChatToMapNoteButton" Content="存入地圖備忘" Click="SaveChatToMapNote_Click" Padding="7,2" MinHeight="22" FontSize="11" Margin="0,0,0,2" ToolTip="將目前篩選出的聊天內容附加至此地圖的「密碼與攻略備忘錄」" />
+                        </WrapPanel>
+                        <Border Background="#FF1C2331" CornerRadius="8" Padding="8" MinHeight="100" MaxHeight="190">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <TextBlock x:Name="detailChatText" Text="（無聊天紀錄）" Foreground="#FFD8E1EE" FontSize="11.5" TextWrapping="Wrap" />
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Style="{StaticResource StatusBarCard}" Padding="12,9" Margin="0,10,0,0">
+            <DockPanel>
+                <TextBlock x:Name="replayCountText" DockPanel.Dock="Right" Text="共 0 個錄像" Style="{StaticResource Caption}" />
+                <TextBlock x:Name="replayPageStatusText" Text="就緒" Style="{StaticResource Caption}" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

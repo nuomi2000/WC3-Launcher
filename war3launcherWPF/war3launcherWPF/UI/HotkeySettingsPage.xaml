@@ -1,0 +1,151 @@
+<UserControl x:Class="war3launcherWPF.HotkeySettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:war3launcherWPF">
+ <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></UserControl.Resources>
+ <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,16">
+   <DockPanel><Button Content="返回遊戲設定" DockPanel.Dock="Right" Click="Back_Click" VerticalAlignment="Top"/><WrapPanel VerticalAlignment="Center"><TextBlock Text="物品欄改鍵與智能施法" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/><Border Style="{StaticResource HotReloadBadge}" Margin="0,2,0,2"><TextBlock Text="⚡ 總開關與設定實時熱加載" Style="{StaticResource HotReloadBadgeText}"/></Border></WrapPanel></DockPanel>
+   <TextBlock Text="1.27a 由遊戲內模組直接處理（不佔用編隊、無延遲），開關與內部設定變更後實時熱加載生效；其他版本由啟動器在背景處理，變更立即生效。聊天輸入時自動停用。" Style="{StaticResource Caption}" Margin="0,6,0,0"/>
+  </StackPanel>
+  <TabControl x:Name="hotkeyTabControl" Grid.Row="1" SelectionChanged="TabControl_SelectionChanged">
+   <TabItem Header="簡易設定">
+    <ScrollViewer x:Name="contentScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="0,0,8,0">
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+       <ContentControl Content="物品欄改鍵" Tag="&#xE7BF;" Style="{StaticResource SectionHeader}"/>
+       <CheckBox x:Name="invBox" Content="啟用物品欄改鍵" IsChecked="{Binding InvEnabled}" Visibility="Collapsed" Margin="0,4,0,10" ToolTip="與主頁相同的開關；保存後即時生效。"/>
+       <TextBlock Text="物品欄六格對應的按鍵（按遊戲中的排列）" Margin="0,0,0,6"/>
+       <WrapPanel Margin="0,0,0,8">
+        <TextBlock Text="快速方案：" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+        <Button x:Name="invPreset123456Button" Content="1~6 數字列" Tag="1,2,3,4,5,6" Click="InventoryPreset_Click" Padding="8,3" FontSize="12" Margin="0,0,6,4"/>
+        <Button x:Name="invPresetTyghbnButton" Content="TYGHBN 左手區" Tag="T,Y,G,H,B,N" Click="InventoryPreset_Click" Padding="8,3" FontSize="12" Margin="0,0,6,4"/>
+        <Button x:Name="invPresetZxcvbnButton" Content="ZXCVBN 底列" Tag="Z,X,C,V,B,N" Click="InventoryPreset_Click" Padding="8,3" FontSize="12" Margin="0,0,0,4"/>
+       </WrapPanel>
+       <UniformGrid Columns="2" Margin="0,0,0,6">
+        <Border Style="{StaticResource SlotCard}" Margin="0,0,8,8"><StackPanel><TextBlock Text="左上（NumPad 7）" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox Text="{Binding Hotkeys.Slot1, UpdateSourceTrigger=PropertyChanged}" local:HotkeyBoxBehavior.Mode="Simple" CharacterCasing="Upper" MaxLength="3" ToolTip="直接按鍵設定（A–Z、0–9、F1–F12），按 Backspace／Esc 清空" AutomationProperties.Name="物品欄左上按鍵"/></StackPanel></Border>
+        <Border Style="{StaticResource SlotCard}" Margin="0,0,0,8"><StackPanel><TextBlock Text="右上（NumPad 8）" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox Text="{Binding Hotkeys.Slot2, UpdateSourceTrigger=PropertyChanged}" local:HotkeyBoxBehavior.Mode="Simple" CharacterCasing="Upper" MaxLength="3" ToolTip="直接按鍵設定（A–Z、0–9、F1–F12），按 Backspace／Esc 清空" AutomationProperties.Name="物品欄右上按鍵"/></StackPanel></Border>
+        <Border Style="{StaticResource SlotCard}" Margin="0,0,8,8"><StackPanel><TextBlock Text="左中（NumPad 4）" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox Text="{Binding Hotkeys.Slot3, UpdateSourceTrigger=PropertyChanged}" local:HotkeyBoxBehavior.Mode="Simple" CharacterCasing="Upper" MaxLength="3" ToolTip="直接按鍵設定（A–Z、0–9、F1–F12），按 Backspace／Esc 清空" AutomationProperties.Name="物品欄左中按鍵"/></StackPanel></Border>
+        <Border Style="{StaticResource SlotCard}" Margin="0,0,0,8"><StackPanel><TextBlock Text="右中（NumPad 5）" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox Text="{Binding Hotkeys.Slot4, UpdateSourceTrigger=PropertyChanged}" local:HotkeyBoxBehavior.Mode="Simple" CharacterCasing="Upper" MaxLength="3" ToolTip="直接按鍵設定（A–Z、0–9、F1–F12），按 Backspace／Esc 清空" AutomationProperties.Name="物品欄右中按鍵"/></StackPanel></Border>
+        <Border Style="{StaticResource SlotCard}" Margin="0,0,8,8"><StackPanel><TextBlock Text="左下（NumPad 1）" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox Text="{Binding Hotkeys.Slot5, UpdateSourceTrigger=PropertyChanged}" local:HotkeyBoxBehavior.Mode="Simple" CharacterCasing="Upper" MaxLength="3" ToolTip="直接按鍵設定（A–Z、0–9、F1–F12），按 Backspace／Esc 清空" AutomationProperties.Name="物品欄左下按鍵"/></StackPanel></Border>
+        <Border Style="{StaticResource SlotCard}" Margin="0,0,0,8"><StackPanel><TextBlock Text="右下（NumPad 2）" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox Text="{Binding Hotkeys.Slot6, UpdateSourceTrigger=PropertyChanged}" local:HotkeyBoxBehavior.Mode="Simple" CharacterCasing="Upper" MaxLength="3" ToolTip="直接按鍵設定（A–Z、0–9、F1–F12），按 Backspace／Esc 清空" AutomationProperties.Name="物品欄右下按鍵"/></StackPanel></Border>
+       </UniformGrid>
+       <TextBlock Text="可用 A–Z、0–9、F1–F12，不可重複；預設 1–6。改鍵會攔截該按鍵，與技能熱鍵相同的字母將改為使用物品。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+      </StackPanel></Border>
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+       <ContentControl Content="智能施法" Tag="&#xE945;" Style="{StaticResource SectionHeader}"/>
+       <CheckBox x:Name="skillBox" Content="啟用智能施法" IsChecked="{Binding SkillEnabled}" Visibility="Collapsed" Margin="0,4,0,10" ToolTip="與主頁相同的開關；保存後即時生效。"/>
+       <TextBlock Text="觸發智能施法的字母鍵" Margin="0,0,0,6"/>
+       <TextBox x:Name="castKeysBox" Text="{Binding Hotkeys.SmartCastKeys, UpdateSourceTrigger=PropertyChanged}" CharacterCasing="Upper" MaxLength="26" AutomationProperties.Name="智能施法按鍵"/>
+       <TextBlock Text="預設全部字母 A–Z。只想對技能鍵生效可改成例如 QWER；未列出的字母保持原本行為。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,6,0,12"/>
+       <CheckBox x:Name="invCastBox" Content="物品欄按鍵也使用智能施法" IsChecked="{Binding Hotkeys.InventorySmartCast}" Margin="0,0,0,12"/>
+       <TextBlock Text="步驟延遲（毫秒）" Margin="0,0,0,6"/>
+       <TextBox x:Name="delayBox" Text="{Binding Hotkeys.SmartCastDelayMs, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" AutomationProperties.Name="智能施法步驟延遲"/>
+       <TextBlock Text="0–100，預設 8。僅用於非 1.27a 的備用模式（會暫用編隊 9 與 0）；1.27a 遊戲內模式不需要延遲。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+      </StackPanel></Border>
+      <Button Content="恢復按鍵預設值" Click="Defaults_Click" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="逐格設定">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="0,0,8,0">
+      <Border Style="{StaticResource Card}" Padding="16,12" Margin="0,0,0,12">
+       <TextBlock Text="需啟用遊戲輔助（1.27a）。已綁定格位優先於簡易按鍵；留白沿用簡易設定與原生 CustomKeys。切換此頁籤只切換編輯內容，不變更原有開關。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+      </Border>
+      <local:CommandHotkeyEditor x:Name="commandEditor"/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="快捷鍵總覽">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="0,0,8,0">
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+       <StackPanel>
+        <DockPanel Margin="0,0,0,6">
+         <Button x:Name="RefreshHotkeyOverviewButton" Content="重新整理" DockPanel.Dock="Right" Click="RefreshOverview_Click"/>
+         <ContentControl Content="全域快捷鍵總覽" Tag="&#xE765;" Style="{StaticResource SectionHeader}" Margin="0"/>
+        </DockPanel>
+        <TextBlock x:Name="HotkeyOverviewSummaryText" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+        <Border x:Name="HotkeyConflictBanner" Visibility="Collapsed" Background="#14D13438" BorderBrush="#4DD13438" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,10">
+         <TextBlock x:Name="HotkeyConflictText" Foreground="{StaticResource DangerBrush}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        </Border>
+        <Grid Margin="10,0,10,6">
+         <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="88"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="128"/>
+          <ColumnDefinition Width="84"/>
+          <ColumnDefinition Width="Auto"/>
+         </Grid.ColumnDefinitions>
+         <TextBlock Text="所屬模組" Style="{StaticResource Caption}" FontWeight="SemiBold"/>
+         <TextBlock Grid.Column="1" Text="功能說明" Style="{StaticResource Caption}" FontWeight="SemiBold"/>
+         <TextBlock Grid.Column="2" Text="目前快捷鍵" Style="{StaticResource Caption}" FontWeight="SemiBold"/>
+         <TextBlock Grid.Column="3" Text="啟用狀態" Style="{StaticResource Caption}" FontWeight="SemiBold"/>
+         <TextBlock Grid.Column="4" Text="操作" Style="{StaticResource Caption}" FontWeight="SemiBold" Margin="8,0,8,0"/>
+        </Grid>
+        <ItemsControl x:Name="HotkeyOverviewList">
+         <ItemsControl.ItemTemplate>
+          <DataTemplate>
+           <Border Style="{StaticResource SlotCard}" Padding="10,8" Margin="0,0,0,6">
+            <Grid>
+             <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="88"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="128"/>
+              <ColumnDefinition Width="84"/>
+              <ColumnDefinition Width="Auto"/>
+             </Grid.ColumnDefinitions>
+             <TextBlock Text="{Binding Module}" ToolTip="{Binding Module}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,6,0"/>
+             <TextBlock Grid.Column="1" Text="{Binding Feature}" ToolTip="{Binding Feature}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+             <Border Grid.Column="2" Background="#140067C0" BorderBrush="#400067C0" BorderThickness="1" CornerRadius="5" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0" ToolTip="{Binding KeyText}">
+              <TextBlock Text="{Binding KeyText}" FontFamily="Consolas, Microsoft JhengHei UI" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" TextTrimming="CharacterEllipsis" MaxWidth="106"/>
+             </Border>
+             <TextBlock Grid.Column="3" Text="{Binding StatusText}" FontSize="12" FontWeight="SemiBold" Foreground="{Binding StatusBrush}" VerticalAlignment="Center"/>
+             <Button Grid.Column="4" Content="前往設定" Tag="{Binding TargetPage}" Click="JumpHotkeyPage_Click" Padding="10,4" FontSize="12" VerticalAlignment="Center"/>
+            </Grid>
+           </Border>
+          </DataTemplate>
+         </ItemsControl.ItemTemplate>
+        </ItemsControl>
+       </StackPanel>
+      </Border>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="原生 CustomKeys (QWER)">
+    <ScrollViewer x:Name="customKeysTabRoot" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="0,0,8,0">
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+       <StackPanel>
+        <ContentControl Content="魔獸原生 CustomKeys.txt 視覺化改鍵產生器" Tag="&#xE765;" Style="{StaticResource SectionHeader}"/>
+        <TextBlock Text="針對標準對戰四族、酒館中立英雄（共 24 位英雄 96 招技能）與常用兵種技能產生魔獸原生 CustomKeys.txt，完整保留玩家既有中英文技能說明，且切換此分頁絕不自動寫入檔案或登錄檔。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+        <Border Background="#140067C0" BorderBrush="#400067C0" BorderThickness="1" CornerRadius="6" Padding="10,7" Margin="0,0,0,10">
+         <TextBlock x:Name="customKeysStatusText" Text="尚未檢查狀態" FontSize="12" TextWrapping="Wrap"/>
+        </Border>
+        <WrapPanel Margin="0,0,0,10">
+         <TextBlock Text="快速版型：" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,4"/>
+         <Button x:Name="ckPresetMobaButton" Content="MOBA 英雄四招 QWER（保留 A 攻擊／S 停止）" Click="CustomKeysPresetMoba_Click" Padding="10,4" Margin="0,0,8,4"/>
+         <Button x:Name="ckPresetGridButton" Content="左手 4×3 全格狀（QWER / ASDF / ZXCV）" Click="CustomKeysPresetGrid_Click" Padding="10,4" Margin="0,0,8,4"/>
+         <Button x:Name="ckLoadExistingButton" Content="讀取現有 CustomKeys.txt" Click="CustomKeysLoadExisting_Click" Padding="10,4" Margin="0,0,0,4"/>
+        </WrapPanel>
+        <TextBlock Text="4×3 指令面板配置（上列：移動／停止／駐守／攻擊；中列：巡邏／副技能／學招；下列：英雄四招與單位主技能）" Style="{StaticResource Caption}" Margin="0,0,0,6"/>
+        <UniformGrid x:Name="customKeysGridHost" Columns="4" Rows="3" Margin="0,0,0,10"/>
+        <CheckBox x:Name="ckIncludeButtonPosBox" Content="同步寫入標準格位座標（Buttonpos / Researchbuttonpos）" IsChecked="False" Margin="0,0,0,6"/>
+        <CheckBox x:Name="ckEnableRegistryBox" Content="寫入時同步於魔獸遊戲選項開啟「自訂快捷鍵 (Gameplay\CustomKeys = 1)」" IsChecked="True" Margin="0,0,0,12"/>
+        <WrapPanel>
+         <Button x:Name="ckGenerateSaveButton" Content="產生並套用 CustomKeys.txt" Click="CustomKeysGenerateSave_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,6"/>
+         <Button x:Name="ckPreviewContentButton" Content="刷新下方預覽" Click="CustomKeysPreview_Click" Margin="0,0,8,6"/>
+         <Button x:Name="ckRestoreDisableButton" Content="停用自訂熱鍵並還原備份" Click="CustomKeysRestoreDisable_Click" Margin="0,0,0,6" ToolTip="將登錄檔 CustomKeys 設回 0，若有自動備份則還原最近一份 CustomKeys.txt"/>
+        </WrapPanel>
+       </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+       <StackPanel>
+        <TextBlock Text="CustomKeys.txt 產生內容預覽" FontWeight="SemiBold" Margin="0,0,0,6"/>
+        <TextBox x:Name="customKeysPreviewBox" IsReadOnly="True" FontFamily="Consolas, Microsoft JhengHei UI" FontSize="11.5" Height="170" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" AutomationProperties.Name="CustomKeys 產生預覽"/>
+       </StackPanel>
+      </Border>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+  </TabControl>
+ </Grid>
+</UserControl>

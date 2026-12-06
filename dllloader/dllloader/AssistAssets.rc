@@ -1,0 +1,22 @@
+#include <windows.h>
+// Traditional Chinese localisation retained from the existing launcher package.
+5103 RCDATA "assets/Localisation.ini"
+// Original duration model and texture only; no legacy WFE executable code.
+5110 RCDATA "assets/SourceUiAssets.mpq"
+// Original circle texture only; independent of status/cooldown resources.
+5111 RCDATA "assets/SourceIndicatorAssets.mpq"
+#ifdef EMBED_JAPI_RUNTIME
+#ifdef JAPI_CUSTOM_EMBED_PATHS
+#include "JapiEmbedPaths.rc"
+#else
+5201 RCDATA "../../runtime/japi-2.0.9/bin/YDWEConfig.exe"
+5202 RCDATA "../../runtime/japi-2.0.9/bin/ydbase.dll"
+5203 RCDATA "../../runtime/japi-2.0.9/bin/scriptrunner.dll"
+5204 RCDATA "../../runtime/japi-2.0.9/plugin/warcraft3/yd_loader.dll"
+5205 RCDATA "../../runtime/japi-2.0.9/plugin/warcraft3/yd_jass_api.dll"
+5206 RCDATA "../../runtime/japi-2.0.9/plugin/warcraft3/yd_lua_engine.dll"
+5207 RCDATA "../../runtime/japi-2.0.9/plugin/warcraft3/kkapi.dll"
+5208 RCDATA "../../runtime/japi-2.0.9/plugin/warcraft3/kkapi_local_plugin.dll"
+5209 RCDATA "assets/PanCjkFont.ttf"
+#endif
+#endif

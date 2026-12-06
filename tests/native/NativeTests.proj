@@ -1,0 +1,12 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <DependencyProjects Include="..\..\plugin\StormBreakerIntegrated\StormBreakerIntegrated.vcxproj" />
+    <DependencyProjects Include="..\..\dllloader\dllloader\PlatformPlayerName.vcxproj" />
+    <DependencyProjects Include="ArchiveStormFixture.vcxproj" />
+    <TestProjects Include="*.vcxproj" Exclude="ArchiveStormFixture.vcxproj" />
+  </ItemGroup>
+  <Target Name="Build">
+    <MSBuild Projects="@(DependencyProjects)" BuildInParallel="true" Properties="Configuration=Release;Platform=Win32" />
+    <MSBuild Projects="@(TestProjects)" BuildInParallel="true" Properties="Configuration=Release;Platform=Win32" />
+  </Target>
+</Project>

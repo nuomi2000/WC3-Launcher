@@ -1,0 +1,43 @@
+<Window Icon="/war3apienvWPF;component/Themes/AppIcon.png" x:Class="war3apienvWPF.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="API 環境安裝" Width="840" Height="600" MinWidth="740" MinHeight="550" WindowStartupLocation="CenterScreen"
+ WindowStyle="None" ResizeMode="CanResizeWithGrip" Background="{DynamicResource CanvasBrush}" FontFamily="Microsoft JhengHei UI, Segoe UI"
+ FontSize="13" Foreground="{DynamicResource TextBrush}" Loaded="MainWindow_Loaded" UseLayoutRounding="True">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/war3apienvWPF;component/Themes/Theme.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Border Background="{StaticResource CanvasBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"><Grid>
+ <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Border Grid.RowSpan="3" Width="340" HorizontalAlignment="Right" IsHitTestVisible="False"><Border.Background><ImageBrush ImageSource="/war3apienvWPF;component/Themes/AnimeBackground.png" Stretch="UniformToFill" Viewbox="0,0.23,1,0.77" AlignmentX="Right"/></Border.Background></Border><Border Grid.RowSpan="3" IsHitTestVisible="False"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FFF3F6FB" Offset="0"/><GradientStop Color="#FFF3F6FB" Offset="0.48"/><GradientStop Color="#E8F3F6FB" Offset="0.69"/><GradientStop Color="#00F3F6FB" Offset="0.86"/></LinearGradientBrush></Border.Background></Border>
+ <Grid Background="#F5F3F6FB" MouseLeftButtonDown="Label_MouseDown"><StackPanel Orientation="Horizontal" Margin="24,0" VerticalAlignment="Center"><Image Source="/war3apienvWPF;component/Themes/AppIcon.png" Width="24" Height="24" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="API 環境安裝" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" FontSize="12"/></StackPanel>
+ <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,4"><Button Content="—" Click="Minimize_Click" Style="{StaticResource ChromeButton}" ToolTip="最小化" AutomationProperties.Name="最小化"/><Button x:Name="btnClose" Content="✕" Click="btnClose_Click" Style="{StaticResource ChromeButton}" ToolTip="關閉" AutomationProperties.Name="關閉"/></StackPanel></Grid>
+ <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,20,24,20" Margin="0,0,240,0" HorizontalScrollBarVisibility="Disabled"><StackPanel>
+ <TextBlock Text="安裝與維護" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,6"/>
+ <TextBlock Text="準備你的遊戲環境，從選擇喜歡的主題開始。" Style="{StaticResource Caption}" Margin="0,0,0,20"/>
+ <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+ <ContentControl Content="介面主題" Tag="&#xE790;" Style="{StaticResource SectionHeader}"/>
+ <ComboBox x:Name="comboBox1" MinHeight="40" IsEnabled="False" SelectionChanged="ComboBox1_SelectionChanged" AutomationProperties.Name="介面主題"/>
+ <TextBlock x:Name="themeDescriptionText" Text="主題會在安裝時套用至遊戲。" Style="{StaticResource Caption}" Margin="0,10,0,0"/>
+ </StackPanel></Border>
+ <Border Style="{StaticResource Card}"><StackPanel>
+ <ContentControl Content="安裝選項" Tag="&#xE8B7;" Style="{StaticResource SectionHeader}"/>
+ <TextBlock Text="魔獸爭霸目錄（含 War3.exe）" Style="{StaticResource Caption}" Margin="0,0,0,6"/>
+ <DockPanel Margin="0,0,0,8">
+  <Button x:Name="browseButton" DockPanel.Dock="Right" Content="瀏覽…" Click="Browse_Click" Margin="8,0,0,0" MinWidth="76"/>
+  <TextBox x:Name="targetPathBox" IsReadOnly="True" Text="尚未選擇（點擊安裝或瀏覽時選擇）" VerticalContentAlignment="Center" MinHeight="34" AutomationProperties.Name="魔獸爭霸目錄"/>
+ </DockPanel>
+ <TextBlock x:Name="envStatusText" Text="環境預檢：尚未選擇魔獸爭霸目錄（選取後將自動檢測 Game.dll 版本、4GB 記憶體支援與現有環境）" Style="{StaticResource Caption}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+ <Button x:Name="button1" Content="安裝 API 環境" Click="Button1_Click" Style="{StaticResource PrimaryButton}" Height="46" FontSize="15" IsEnabled="False"/>
+ <TextBlock Text="安裝啟動器、插件、字體及主題；完成後可選擇清理安裝檔。" Style="{StaticResource Caption}" Margin="0,9,0,18"/>
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Button x:Name="button2" Content="移出舊模組並備份" Click="Button2_Click" Height="40" Padding="8,0" IsEnabled="False"/>
+  <Button x:Name="openGameFolderButton" Grid.Column="2" Content="開啟遊戲資料夾" Click="OpenGameFolder_Click" Height="40" Padding="8,0" IsEnabled="False" ToolTip="在檔案總管開啟目標魔獸爭霸目錄"/>
+  <Button x:Name="launchLauncherButton" Grid.Column="4" Content="開啟魔獸啟動器" Click="LaunchLauncher_Click" Height="40" Padding="8,0" IsEnabled="False" ToolTip="直接開啟已安裝於目標目錄的 魔獸啟動器.exe"/>
+ </Grid>
+ <TextBlock Text="更換環境前可先移出舊模組；地圖、存檔與重播會保留。" Style="{StaticResource Caption}" Margin="0,9,0,0"/>
+ </StackPanel></Border>
+ </StackPanel></ScrollViewer>
+ <Border Grid.Row="2" Background="#F5F7FAFE" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="28,18"><StackPanel>
+ <DockPanel Margin="0,0,0,10"><TextBlock x:Name="progressText" DockPanel.Dock="Right" Text="0%" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="18,0,0,0"/><TextBlock x:Name="statusText" Text="正在載入主題…" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" MaxHeight="40" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/></DockPanel>
+ <ProgressBar x:Name="progressBar" Height="6" Minimum="0" Maximum="100" Foreground="{StaticResource PrimaryGradient}"/>
+ </StackPanel></Border>
+ </Grid></Border>
+</Window>

@@ -1,0 +1,4 @@
+LIBRARY STORM
+EXPORTS
+    CloseArchive=_CloseArchive@4 @252 NONAME
+    OpenArchive=_OpenArchive@16 @266 NONAME

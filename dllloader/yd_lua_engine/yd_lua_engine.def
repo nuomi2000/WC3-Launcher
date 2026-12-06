@@ -1,0 +1,8 @@
+LIBRARY "yd_lua_engine"
+EXPORTS
+    Initialize  @1
+    PluginName  @2
+    SetAllowDll @3
+    SetWindow   @4
+    yd_lua_capture_crash_traceback @5
+    yd_lua_capture_crash_traceback_for_thread @6

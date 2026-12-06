@@ -1,0 +1,2 @@
+#include <windows.h>
+101 RCDATA "assets/disabled_border.bin"

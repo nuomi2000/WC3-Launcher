@@ -1,0 +1,118 @@
+<UserControl x:Class="war3launcherWPF.ScreenshotManagerPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Loaded="Page_Loaded">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+            <StackPanel Margin="0,0,0,14">
+                <TextBlock Text="遊戲截圖相簿" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="直接預覽魔獸 Screenshots 資料夾內的 .tga 原生截圖與 .png 影像，支援一鍵複製至剪貼簿、批次轉檔 PNG 與新截圖自動背景轉檔。" Style="{StaticResource Caption}" Margin="0,6,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+            <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,14">
+                <StackPanel>
+                    <WrapPanel>
+                        <Button x:Name="refreshShotsButton" Content="重新整理" Click="Refresh_Click" Margin="0,4,8,4" />
+                        <Button x:Name="copyShotClipboardButton" Content="複製影像至剪貼簿" Click="CopyClipboard_Click" Style="{StaticResource PrimaryButton}" IsEnabled="False" Margin="0,4,8,4" ToolTip="將選取的截圖解碼並複製至系統剪貼簿，可直接貼入 Discord／LINE／聊天室" />
+                        <Button x:Name="convertSelectedPngButton" Content="選取轉為 PNG" Click="ConvertSelected_Click" IsEnabled="False" Margin="0,4,8,4" ToolTip="將選取的 .tga 截圖無損轉存為同名 .png 檔案（保留原檔）" />
+                        <Button x:Name="convertAllTgaButton" Content="全部 TGA 轉 PNG" Click="BatchConvert_Click" Margin="0,4,8,4" ToolTip="將 Screenshots 資料夾內所有尚未轉檔的 .tga 批次轉存為 .png" />
+                        <Button x:Name="openShotsFolderButton" Content="開啟截圖資料夾" Click="OpenFolder_Click" Margin="0,4,8,4" />
+                        <Button x:Name="deleteShotButton" Content="刪除" Click="DeleteSelected_Click" IsEnabled="False" Margin="0,4,12,4" />
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,10,4">
+                            <TextBlock Text="格式：" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="shotFormatFilterBox" Width="126" SelectedIndex="0" SelectionChanged="Filter_Changed" AutomationProperties.Name="截圖格式篩選">
+                                <ComboBoxItem Content="全部格式" />
+                                <ComboBoxItem Content="僅 .TGA 原檔" />
+                                <ComboBoxItem Content="僅 .PNG 影像" />
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,4">
+                            <TextBlock Text="搜尋：" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <TextBox x:Name="shotSearchBox" Width="156" TextChanged="Search_TextChanged" AutomationProperties.Name="搜尋截圖檔名" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <CheckBox x:Name="autoConvertShotsBox" Content="遊戲內拍攝新 .tga 截圖時，背景自動額外轉存一份 .png（保留原始 .tga）" IsChecked="{Binding AutoConvertScreenshotsToPng, Mode=TwoWay}" Click="AutoConvertShotsBox_Click" Margin="0,6,0,2" />
+                    <CheckBox x:Name="autoCopyShotsClipboardBox" Content="自動轉存 PNG 後同步複製影像至系統剪貼簿（切出遊戲即可直接 Ctrl+V 貼入 Discord／LINE）" IsChecked="{Binding AutoCopyScreenshotsToClipboard, Mode=TwoWay}" Click="AutoCopyShotsClipboardBox_Click" Margin="0,4,0,2" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="310" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource ListCard}">
+                <ListView x:Name="shotListView" SelectionMode="Single" Margin="0" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectionChanged="ShotList_SelectionChanged" MouseDoubleClick="ShotList_DoubleClick">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="格式" Width="64" DisplayMemberBinding="{Binding FormatBadge}" />
+                            <GridViewColumn Header="檔案名稱" Width="220" DisplayMemberBinding="{Binding FileName}" />
+                            <GridViewColumn Header="檔案大小" Width="90" DisplayMemberBinding="{Binding FileSizeText}" />
+                            <GridViewColumn Header="拍攝／修改時間" Width="148" DisplayMemberBinding="{Binding LastWriteText}" />
+                        </GridView>
+                    </ListView.View>
+                    <ListView.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="copyShotMenuItem" Header="複製影像至剪貼簿" Click="CopyClipboard_Click" IsEnabled="False" />
+                            <MenuItem x:Name="convertShotPngMenuItem" Header="轉存為 .png" Click="ConvertSelected_Click" IsEnabled="False" />
+                            <MenuItem x:Name="revealShotMenuItem" Header="在檔案總管中顯示" Click="RevealSelected_Click" IsEnabled="False" />
+                            <Separator />
+                            <MenuItem x:Name="deleteShotMenuItem" Header="刪除截圖" Click="DeleteSelected_Click" IsEnabled="False" />
+                        </ContextMenu>
+                    </ListView.ContextMenu>
+                </ListView>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="12">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock Text="截圖預覽" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,8" />
+                        <Border Height="208" Background="#FF1C2331" CornerRadius="8" ClipToBounds="True" Margin="0,0,0,10">
+                            <Grid>
+                                <TextBlock x:Name="shotPreviewPlaceholderText" Text="選取左側截圖以檢視預覽" Foreground="#FF9AA8BC" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Margin="12" TextWrapping="Wrap" />
+                                <Image x:Name="shotPreviewImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <Border Background="#FF1C2331" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock x:Name="shotDetailTitleText" Text="尚未選取截圖" Foreground="#FFF3F6FB" FontWeight="SemiBold" FontSize="12.5" TextWrapping="Wrap" />
+                                <TextBlock x:Name="shotDetailDimText" Text="解析度：—" Foreground="#FFAEBBD0" FontSize="11.5" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <UniformGrid Columns="2" Margin="0,0,0,8">
+                            <StackPanel Margin="0,0,6,6">
+                                <TextBlock Text="檔案大小" Style="{StaticResource Caption}" />
+                                <TextBlock x:Name="shotDetailSizeText" Text="—" FontWeight="SemiBold" FontSize="12" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,6">
+                                <TextBlock Text="檔案格式" Style="{StaticResource Caption}" />
+                                <TextBlock x:Name="shotDetailFormatText" Text="—" FontWeight="SemiBold" FontSize="12" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="拍攝時間" Style="{StaticResource Caption}" />
+                        <TextBlock x:Name="shotDetailTimeText" Text="—" FontSize="11.5" Margin="0,2,0,8" />
+                        <TextBlock Text="完整路徑" Style="{StaticResource Caption}" />
+                        <TextBlock x:Name="shotDetailPathText" Text="—" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Style="{StaticResource StatusBarCard}" Padding="12,9" Margin="0,10,0,0">
+            <DockPanel>
+                <TextBlock x:Name="shotCountText" DockPanel.Dock="Right" Text="共 0 張截圖" Style="{StaticResource Caption}" />
+                <TextBlock x:Name="shotStatusText" Text="就緒" Style="{StaticResource Caption}" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

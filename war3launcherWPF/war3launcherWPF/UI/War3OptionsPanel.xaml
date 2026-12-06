@@ -1,0 +1,45 @@
+<UserControl x:Class="war3launcherWPF.War3OptionsPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Loaded="Panel_Loaded">
+ <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml"/></ResourceDictionary.MergedDictionaries>
+  <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+  <DataTemplate x:Key="ToggleEditor"><CheckBox IsChecked="{Binding IsOn}" Content="{Binding Label}" Margin="0,4"/></DataTemplate>
+  <DataTemplate x:Key="SliderEditor"><StackPanel>
+   <DockPanel Margin="0,0,0,4"><TextBlock DockPanel.Dock="Right" Text="{Binding Value}" MinWidth="32" TextAlignment="Right" FontWeight="SemiBold"/><TextBlock Text="{Binding Label}"/></DockPanel>
+   <Slider Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Value="{Binding Value}" IsSnapToTickEnabled="True" TickFrequency="1" SmallChange="1" LargeChange="10" AutomationProperties.Name="{Binding Label}"/>
+  </StackPanel></DataTemplate>
+  <DataTemplate x:Key="ChoiceEditor"><StackPanel><TextBlock Text="{Binding Label}" Margin="0,0,0,6"/>
+   <ComboBox ItemsSource="{Binding Choices}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Value}" AutomationProperties.Name="{Binding Label}"/></StackPanel></DataTemplate>
+  <DataTemplate x:Key="NumberEditor"><StackPanel><TextBlock Text="{Binding Label}" Margin="0,0,0,6"/>
+   <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{Binding Label}"/>
+   <TextBlock Text="{Binding Error}" Foreground="#FFC42B1C" Margin="0,4,0,0" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}"/></StackPanel></DataTemplate>
+ </ResourceDictionary></UserControl.Resources>
+ <Border Style="{StaticResource Card}"><StackPanel>
+  <ContentControl x:Name="panelHeading" Content="{Binding PanelTitle}" Tag="&#xE790;" Style="{StaticResource SectionHeader}"/>
+  <TextBlock x:Name="panelDescription" Text="{Binding PanelHint}" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+  <WrapPanel x:Name="presetPanel" Margin="0,0,0,8" VerticalAlignment="Center">
+   <TextBlock Text="快速情境預覽：" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,2,6,2"/>
+   <Button x:Name="presetRpgLowMemButton" Content="大型 RPG 省記憶體" Click="PresetRpgLowMem_Click" Padding="8,3" MinHeight="24" FontSize="11.5" Margin="0,2,6,2" ToolTip="調降粒子、光源、法術細節與陰影，大幅減少大型 RPG 後期記憶體壓力（需按下方「保存遊戲選項」寫入）"/>
+   <Button x:Name="presetHighQualityButton" Content="高畫質全開" Click="PresetHighQuality_Click" Padding="8,3" MinHeight="24" FontSize="11.5" Margin="0,2,6,2" ToolTip="將模型、動畫、材質、粒子、光源、法術細節與陰影全部設為最高（需按下方「保存遊戲選項」寫入）"/>
+   <Button x:Name="presetToggleMuteButton" Content="靜音切換" Click="PresetToggleMute_Click" Padding="8,3" MinHeight="24" FontSize="11.5" Margin="0,2,0,2" ToolTip="一鍵切換遊戲音效、音樂與環境音開關（需按下方「保存遊戲選項」寫入）"/>
+  </WrapPanel>
+  <DockPanel Margin="0,0,0,8">
+   <Button x:Name="reloadButton" DockPanel.Dock="Right" Content="重新讀取" Click="Reload_Click" Margin="8,0,0,0"/>
+   <Button x:Name="defaultsButton" DockPanel.Dock="Right" Content="此分類預設值" Click="Defaults_Click" Margin="8,0,0,0"/>
+   <ComboBox x:Name="categoryBox" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" AutomationProperties.Name="遊戲選項分類"/>
+  </DockPanel>
+  <ItemsControl x:Name="optionItems" ItemsSource="{Binding VisibleOptions}"><ItemsControl.ItemTemplate><DataTemplate>
+   <Border BorderBrush="#FFE8EBEF" BorderThickness="0,0,0,1" Padding="0,8,0,10"><StackPanel>
+    <ContentControl Content="{Binding}" Focusable="False"><ContentControl.Style><Style TargetType="ContentControl"><Setter Property="ContentTemplate" Value="{StaticResource ToggleEditor}"/><Style.Triggers>
+     <DataTrigger Binding="{Binding Kind}" Value="Slider"><Setter Property="ContentTemplate" Value="{StaticResource SliderEditor}"/></DataTrigger>
+     <DataTrigger Binding="{Binding Kind}" Value="Choice"><Setter Property="ContentTemplate" Value="{StaticResource ChoiceEditor}"/></DataTrigger>
+     <DataTrigger Binding="{Binding Kind}" Value="Number"><Setter Property="ContentTemplate" Value="{StaticResource NumberEditor}"/></DataTrigger>
+    </Style.Triggers></Style></ContentControl.Style></ContentControl>
+    <TextBlock Text="{Binding Hint}" TextWrapping="Wrap" Margin="0,5,0,0"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource Caption}"><Style.Triggers><DataTrigger Binding="{Binding Hint}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+   </StackPanel></Border>
+  </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+  <DockPanel Margin="0,12,0,0">
+   <Button x:Name="saveButton" DockPanel.Dock="Right" Content="保存遊戲選項" Click="Save_Click" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0" IsEnabled="False"/>
+   <TextBlock x:Name="statusText" Text="尚未讀取遊戲選項" TextWrapping="Wrap" VerticalAlignment="Center"/>
+  </DockPanel>
+ </StackPanel></Border>
+</UserControl>
+

@@ -1,0 +1,47 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildThisFileDirectory)..\..\artifacts\tests\pbt\</OutDir>
+    <IntDir>$(OutDir)obj\</IntDir>
+    <StormSource>$(MSBuildThisFileDirectory)..\..\plugin\StormBreaker\StormMemPoolFix\</StormSource>
+    <LoaderSource>$(MSBuildThisFileDirectory)..\..\dllloader\dllloader\</LoaderSource>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(StormSource);$(StormSource)Dependencies\Detours\src;$(LoaderSource);$(MSBuildThisFileDirectory)third_party\lua53;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR;LUA_COMPAT_5_2;LUA_COMPAT_5_1;STORMBREAKER_PINNED_RUNTIME=1;STORMBREAKER_LARGE_ONLY=1;STORMBREAKER_DEFAULT_NATIVE_SMALL_REPAIR=1;STORMBREAKER_DEFAULT_BACKEND=0;STORMBREAKER_LOCK_MEMORY_BACKEND=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>User32.lib;Advapi32.lib;Shell32.lib;Bcrypt.lib;Psapi.lib;Version.lib;Ws2_32.lib;Imm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="PropertyTests.cpp" />
+    <ClCompile Include="..\..\dllloader\dllloader\hde32.c" />
+    <ClCompile Include="third_party\lua53\*.c" Exclude="third_party\lua53\lua.c;third_party\lua53\luac.c" />
+    <ProjectReference Include="..\..\plugin\StormBreakerIntegrated\StormBreakerIntegrated.vcxproj">
+      <Project>{C584B164-3182-4DA8-A6CC-B881760EC46B}</Project>
+      <GlobalPropertiesToRemove>OutDir;IntDir</GlobalPropertiesToRemove>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

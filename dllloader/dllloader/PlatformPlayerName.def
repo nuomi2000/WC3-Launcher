@@ -1,0 +1,4 @@
+LIBRARY SodaFatPlatformName
+EXPORTS
+    Initialize
+    PluginName

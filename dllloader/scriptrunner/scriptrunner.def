@@ -1,0 +1,6 @@
+LIBRARY "scriptrunner"
+EXPORTS
+    ?CreateScriptRunner@@YAPAVScriptRunner@CloudScript@@PAVNativeInterface@2@@Z
+    ?DestroyScriptRunner@@YAXPAVScriptRunner@CloudScript@@@Z
+    luaopen_cjson
+    luaopen_cjson_safe

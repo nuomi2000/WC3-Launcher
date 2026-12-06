@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SatelliteResourceLanguages>zh-Hant</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../fixtures/hang-case123.w3x" Link="fixtures/hang-case123.w3x" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../fixtures/assist-original-profile.ini" Link="fixtures/previous-WFEConfig.ini" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../fixtures/legacy-hotkeys/*.json" Link="fixtures/legacy-hotkeys/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../war3launcherWPF/war3launcherWPF/war3launcherWPF.csproj" />
+    <ProjectReference Include="../../war3apienvWPF/war3apienvWPF/war3apienvWPF.csproj" />
+  </ItemGroup>
+</Project>

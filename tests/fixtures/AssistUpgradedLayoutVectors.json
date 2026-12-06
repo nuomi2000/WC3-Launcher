@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "binary_sha256": "10b917cd7278b4758f792b4188212954db49ef1f5c03e9c03c267b6bd3ca4f3c",
+  "executed_original_code": false,
+  "tables": {
+    "minimapLeft": {
+      "function": "UIElement_Minimap_SetVisible",
+      "rva": "000FAD30",
+      "words": [
+        1037838582,
+        1037838582,
+        1044885012,
+        1044885012
+      ]
+    },
+    "minimapRight": {
+      "function": "UIElement_Minimap_SetVisible",
+      "rva": "000FAD60",
+      "words": [
+        1045891645,
+        1045891645,
+        1049179980,
+        1049179980
+      ]
+    },
+    "buttonWidth": {
+      "function": "UIElement_PeonBar_SetVisible",
+      "rva": "000FAB00",
+      "words": [
+        1021396910,
+        1021396910,
+        1017370378,
+        1017370378
+      ]
+    },
+    "peonX": {
+      "function": "UIElement_PeonBar_SetVisible",
+      "rva": "000FAD20",
+      "words": [
+        1036831949,
+        1036831949,
+        1044885012,
+        1044885012
+      ]
+    },
+    "portraitWidth": {
+      "function": "UIElement_Portrait_SetVisible",
+      "rva": "000FABC0",
+      "words": [
+        1031127695,
+        1031127695,
+        1027101164,
+        1027101164
+      ]
+    },
+    "portraitX": {
+      "function": "UIElement_Portrait_SetVisible",
+      "rva": "000FAD90",
+      "words": [
+        1048911544,
+        1048911544,
+        1050320830,
+        1050320830
+      ]
+    },
+    "clockScale": {
+      "function": "UIElement_TimeOfDay_SetVisible",
+      "rva": "000FAE10",
+      "words": [
+        1061158912,
+        1061158912,
+        1057803469,
+        1057803469
+      ]
+    },
+    "clockX": {
+      "function": "UIElement_TimeOfDay_SetVisible",
+      "rva": "000FAD40",
+      "words": [
+        1042771083,
+        1042771083,
+        1048408228,
+        1048408228
+      ]
+    },
+    "commandWidth": {
+      "function": "UIElement_AbilityBar_SetVisible",
+      "rva": "000FAC70",
+      "words": [
+        1040522936,
+        1040522936,
+        1035691098,
+        1035691098
+      ]
+    },
+    "commandX": {
+      "function": "UIElement_AbilityBar_SetVisible",
+      "rva": "000FAF50",
+      "words": [
+        3185255121,
+        3185255121,
+        3192361950,
+        3192361950
+      ]
+    },
+    "commandModelScale": {
+      "function": "std_vector_grow_1008bfd0",
+      "rva": "000FAE00",
+      "words": [
+        1060739482,
+        1060739482,
+        1057467924,
+        1057467924
+      ]
+    },
+    "coverWidth": {
+      "function": "UIElement_AbilityBar_SetVisible",
+      "rva": "000FAA10",
+      "words": [
+        1011666125,
+        1011666125,
+        1008981770,
+        1008981770
+      ]
+    },
+    "itemTextureX": {
+      "function": "UIElement_ItemBar_SetVisible",
+      "rva": "000FAC40",
+      "words": [
+        1038174126,
+        1038174126,
+        1033946268,
+        1033946268
+      ]
+    },
+    "itemWidth": {
+      "function": "UIElement_ItemBar_SetVisible",
+      "rva": "000FAA90",
+      "words": [
+        1017907249,
+        1017907249,
+        1015222895,
+        1015222895
+      ]
+    },
+    "itemX": {
+      "function": "UIElement_ItemBar_SetVisible",
+      "rva": "000FAC30",
+      "words": [
+        1036496404,
+        1036496404,
+        1032536982,
+        1032536982
+      ]
+    },
+    "itemColumn": {
+      "function": "UIElement_ItemBar_SetVisible",
+      "rva": "000FAB30",
+      "words": [
+        1022739087,
+        1022739087,
+        1018041467,
+        1018041467
+      ]
+    },
+    "minimapButtonWidth": {
+      "function": "UIElement_MinimapButtons_SetVisible",
+      "rva": "000FAA30",
+      "words": [
+        1015222895,
+        1015222895,
+        1011129254,
+        1011129254
+      ]
+    },
+    "minimapButtonX": {
+      "function": "UIElement_MinimapButtons_SetVisible",
+      "rva": "000FAD70",
+      "words": [
+        1046327853,
+        1046327853,
+        1049322586,
+        1049322586
+      ]
+    },
+    "menuWidth": {
+      "function": "UIElement_UpperMenuBar_SetVisible",
+      "rva": "000FABD0",
+      "words": [
+        1032000111,
+        1032000111,
+        1027101164,
+        1027101164
+      ]
+    },
+    "menuX": {
+      "function": "UIElement_UpperMenuBar_SetVisible",
+      "rva": "000FAD10",
+      "words": [
+        1036831949,
+        1036831949,
+        1044633354,
+        1044633354
+      ]
+    },
+    "blackLeft": {
+      "function": "UIElement_BlackBars_SetVisible",
+      "rva": "000FAD80",
+      "words": [
+        1048576000,
+        1048576000,
+        1050085949,
+        1050085949
+      ]
+    },
+    "blackRight": {
+      "function": "UIElement_BlackBars_SetVisible",
+      "rva": "000FAFB0",
+      "words": [
+        3196059648,
+        3196059648,
+        3197569597,
+        3197569597
+      ]
+    },
+    "consoleX": {
+      "function": "UIElement_BlackBars_Layout",
+      "rva": "000FAB90",
+      "words": [
+        3167538381,
+        3167538381,
+        1020054733,
+        1020054733
+      ],
+      "fallback_word": 0
+    }
+  }
+}

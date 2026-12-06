@@ -1,0 +1,45 @@
+# Obsolete paths relative to an installed game directory.
+# Bare filenames are packaged under root/; directories keep these paths in the package.
+API設定.exe
+appsettings.json
+FontOptimization.dll
+Mods/FontOptimization.dll
+Extensions/FontOptimization.dll
+Fonts/zhcn/source.ttf
+# Old game-root DzAPI proxy; the new YDWE/KKAPI launch route replaces it.
+version.dll
+dz_w3_plugin.dll
+# Retired root theme leftovers from older u1 packages.
+kar.mix
+loadingscreenbl.blp
+loadingscreenbr.blp
+loadingscreentl.blp
+loadingscreentr.blp
+# Retired u1 theme assets pruned during package slimming.
+UI/Cursor/NightElfCursor.blp
+UI/Cursor/OrcCursor.blp
+UI/Cursor/UndeadCursor.blp
+UI/Glues/MainMenu/WarCraftIIILogo_exp/War3xLogo.blp
+UI/console/Human/HumanUITile-InventoryCover.tga
+UI/console/Human/HumanUITile-TimeIndicatorFrame.tga
+UI/console/Human/HumanUITile01.tga
+UI/console/Human/HumanUITile02.tga
+UI/console/Human/HumanUITile03.tga
+UI/console/Human/HumanUITile04.tga
+UI/Glues/Loading/Load-Generic/Generic-Loading-BotLeft.blp
+UI/Glues/Loading/Load-Generic/Generic-Loading-BotRight.blp
+UI/Glues/Loading/Load-Generic/Generic-Loading-TopLeft.blp
+UI/Glues/Loading/Load-Generic/Generic-Loading-TopRight.blp
+UI/Glues/Loading/Multiplayer/Loading-NightElf-TopRight.blp
+UI/Glues/Loading/Multiplayer/Loading-NightElf-BotRight.blp
+UI/Glues/Loading/Multiplayer/Loading-Orc-TopRight.blp
+UI/Glues/Loading/Multiplayer/Loading-Orc-BotRight.blp
+UI/Glues/Loading/Multiplayer/Loading-Random-TopRight.blp
+UI/Glues/Loading/Multiplayer/Loading-Random-BotRight.blp
+UI/Glues/Loading/Multiplayer/Loading-Undead-TopRight.blp
+UI/Glues/Loading/Multiplayer/Loading-Undead-BotRight.blp
+UI/Glues/ScoreScreen/ScoreScreen-NightElfVictoryExpansion/scorescreen-nightelfvictoryexpansion.blp
+UI/Glues/ScoreScreen/ScoreScreen-OrcVictoryExpansion/scorescreen-orcvictoryexpansion.blp
+UI/Glues/ScoreScreen/ScoreScreen-UndeadVictoryExpansion/scorescreen-undeadvictoryexpansion.blp
+UI/Glues/BattleNet/battlenetchatglue/expansion/CenterPanel-Expansion.mdx
+UI/Glues/BattleNet/BattlenetLoginGlue/BattlenetLoginGlue.mdx

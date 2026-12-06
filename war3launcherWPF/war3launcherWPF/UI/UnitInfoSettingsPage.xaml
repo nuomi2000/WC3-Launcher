@@ -1,0 +1,61 @@
+<UserControl x:Class="war3launcherWPF.UnitInfoSettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:war3launcherWPF">
+ <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></UserControl.Resources>
+ <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,16">
+   <DockPanel><Button Content="返回遊戲設定" DockPanel.Dock="Right" Click="Back_Click" VerticalAlignment="Top"/><WrapPanel VerticalAlignment="Center"><TextBlock Text="顯示資源" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/><Border Style="{StaticResource HotReloadBadge}" Margin="0,2,8,2"><TextBlock Text="⚡ 子頁實時熱加載" Style="{StaticResource HotReloadBadgeText}"/></Border><Border Style="{StaticResource RestartBadge}" Margin="0,2,0,2"><TextBlock Text="🔄 總開關下次啟動生效" Style="{StaticResource RestartBadgeText}"/></Border></WrapPanel></DockPanel>
+   <TextBlock Text="單位資訊框 · 內置於 SodaFat" Style="{StaticResource Caption}" Margin="0,6,0,0"/>
+  </StackPanel>
+  <ScrollViewer x:Name="contentScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,8,0">
+   <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+    <CheckBox Content="啟用顯示資源" IsChecked="{Binding ShowUnitInfoEnabled}" Visibility="Collapsed" ToolTip="與主頁相同的功能總開關；下次啟動遊戲生效。"/>
+    <TextBlock Text="已啟用功能的內部設定變更後實時熱加載生效；關閉時仍可預先調整選項。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+   </StackPanel></Border>
+   <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+    <ContentControl Content="效果預覽" Tag="&#xE946;" Style="{StaticResource SectionHeader}"/>
+    <ComboBox x:Name="unitStyleBox" SelectedIndex="{Binding UnitInfo.Style}" AutomationProperties.Name="單位資訊框樣式" Margin="0,0,0,12">
+     <ComboBoxItem Content="標準 · 完整數值"/><ComboBoxItem Content="簡潔 · 萬／億縮寫"/><ComboBoxItem Content="詳細 · 三位小數與除錯資訊"/>
+    </ComboBox>
+    <CheckBox x:Name="largeValueBox" Content="預覽大數值" IsChecked="True" Checked="PreviewSample_Changed" Unchecked="PreviewSample_Changed" Margin="0,0,0,12"/>
+    <Border Background="#263831" CornerRadius="8" Padding="18">
+     <Border Background="#FF1E242B" CornerRadius="6" HorizontalAlignment="Left" MaxWidth="460">
+      <Border x:Name="previewPanel" BorderBrush="#AC914B" BorderThickness="1" CornerRadius="5" Padding="12">
+       <StackPanel x:Name="previewRows"/>
+      </Border>
+     </Border>
+    </Border>
+    <TextBlock x:Name="previewDescription" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+    <TextBlock Text="預覽使用範例資料；原生名稱框的字體與背景會依遊戲設定顯示。已啟用功能的內部設定變更後實時熱加載生效。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+   </StackPanel></Border>
+   <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+    <ContentControl Content="顯示方式" Tag="&#xE713;" Style="{StaticResource SectionHeader}"/>
+    <TextBlock Text="滑鼠指向角色時，將資源、等級與生命／魔法加到角色上方的魔獸原生名稱框。支援 1.27a，原生名稱框也可在全螢幕中顯示。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+    <TextBlock Text="顯示位置" Margin="0,0,0,6"/>
+    <ComboBox x:Name="unitPositionBox" SelectedIndex="{Binding UnitInfo.Position}" AutomationProperties.Name="單位資訊框位置" Margin="0,0,0,12">
+     <ComboBoxItem Content="額外資訊框 · 跟隨游標"/><ComboBoxItem Content="額外資訊框 · 固定左上角"/><ComboBoxItem Content="原生名稱框 · 角色上方（預設）"/>
+    </ComboBox>
+    <TextBlock x:Name="nativeAppearanceHint" Text="原生名稱框沿用遊戲字體、背景和角色血條；額外資訊框的外觀設定如下。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+    <Grid x:Name="overlayAppearance" Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <StackPanel Margin="0,0,16,0"><DockPanel><TextBlock Text="字體大小"/><TextBlock DockPanel.Dock="Right" Text="{Binding UnitInfo.FontSize, StringFormat={}{0} px}" HorizontalAlignment="Right"/></DockPanel><Slider x:Name="unitFontSlider" Minimum="12" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding UnitInfo.FontSize}" Margin="0,10,0,0" AutomationProperties.Name="資訊框字體大小"/></StackPanel>
+     <StackPanel Grid.Column="1"><DockPanel><TextBlock Text="背景不透明度"/><TextBlock DockPanel.Dock="Right" Text="{Binding UnitInfo.BackgroundOpacity, StringFormat={}{0}%}" HorizontalAlignment="Right"/></DockPanel><Slider x:Name="unitOpacitySlider" Minimum="25" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding UnitInfo.BackgroundOpacity}" Margin="0,10,0,0" AutomationProperties.Name="資訊框背景不透明度"/></StackPanel>
+    </Grid>
+    <CheckBox x:Name="unitBarsBox" Content="顯示生命／魔法數值條" IsChecked="{Binding UnitInfo.ShowBars}" Margin="0,0,0,10"/>
+    <CheckBox x:Name="unitAllBox" Content="顯示所有單位（取消則僅顯示英雄）" IsChecked="{Binding UnitInfo.AllUnits}" Margin="0,0,0,10"/>
+    <CheckBox x:Name="unitDebugBox" Content="附加除錯資訊（詳細樣式會自動顯示）" IsChecked="{Binding UnitInfo.Debug}" Margin="0,0,0,10"/>
+    <Button Content="單位資訊發話模板與快捷鍵" Click="Chat_Click" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+    <TextBlock Text="顏色（AARRGGBB）" Margin="0,0,0,6"/>
+    <UniformGrid Columns="2" Margin="0,0,0,10">
+     <Border Style="{StaticResource SlotCard}" Margin="0,0,8,8"><StackPanel><TextBlock Text="等級" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox local:ArgbColorBoxBehavior.IsEnabled="True" Text="{Binding UnitInfo.LevelColor, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="等級顏色"/></StackPanel></Border>
+     <Border Style="{StaticResource SlotCard}" Margin="0,0,0,8"><StackPanel><TextBlock Text="生命" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox local:ArgbColorBoxBehavior.IsEnabled="True" Text="{Binding UnitInfo.LifeColor, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="生命顏色"/></StackPanel></Border>
+     <Border Style="{StaticResource SlotCard}" Margin="0,0,8,8"><StackPanel><TextBlock Text="魔法" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox local:ArgbColorBoxBehavior.IsEnabled="True" Text="{Binding UnitInfo.ManaColor, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="魔法顏色"/></StackPanel></Border>
+     <Border Style="{StaticResource SlotCard}" Margin="0,0,0,8"><StackPanel><TextBlock Text="金錢" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox local:ArgbColorBoxBehavior.IsEnabled="True" Text="{Binding UnitInfo.GoldColor, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="金錢顏色"/></StackPanel></Border>
+     <Border Style="{StaticResource SlotCard}" Margin="0,0,8,8"><StackPanel><TextBlock Text="木材" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox local:ArgbColorBoxBehavior.IsEnabled="True" Text="{Binding UnitInfo.LumberColor, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="木材顏色"/></StackPanel></Border>
+     <Border Style="{StaticResource SlotCard}" Margin="0,0,0,8"><StackPanel><TextBlock Text="人口" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox local:ArgbColorBoxBehavior.IsEnabled="True" Text="{Binding UnitInfo.FoodColor, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="人口顏色"/></StackPanel></Border>
+     <Border Style="{StaticResource SlotCard}" Margin="0,0,8,8"><StackPanel><TextBlock Text="除錯" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/><TextBox local:ArgbColorBoxBehavior.IsEnabled="True" Text="{Binding UnitInfo.DebugColor, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="除錯顏色"/></StackPanel></Border>
+    </UniformGrid>
+    <Button Content="前往滑鼠與背景運行共用設定" Click="Common_Click" HorizontalAlignment="Left" Margin="0,0,0,6"/>
+    <TextBlock Text="背景運行與遊戲輔助使用同一設定；此頁只調整單位資訊。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+   </StackPanel></Border>
+   <Button Content="恢復顯示資源預設值" Click="Defaults_Click" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+  </StackPanel></ScrollViewer>
+ </Grid>
+</UserControl>

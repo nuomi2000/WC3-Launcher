@@ -1,0 +1,132 @@
+<UserControl x:Class="war3launcherWPF.RpgSaveManagerPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Loaded="Page_Loaded">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="RPG 存檔管理" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="檢視與管理本地 DzAPI 平台存檔（dz_w3_plugin.ini 內 SSV／SPA／成就統計）及 Save 資料夾本地存檔，支援一鍵樓層遷移與快照備份還原。" Style="{StaticResource Caption}" Margin="0,6,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+            <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,10">
+                <StackPanel>
+                    <WrapPanel>
+                        <Button x:Name="refreshSavesButton" Content="重新整理" Click="Refresh_Click" Margin="0,4,8,4" />
+                        <Button x:Name="backupSavesButton" Content="備份快照 (.zip)" Click="BackupSnapshot_Click" Style="{StaticResource PrimaryButton}" Margin="0,4,8,4" ToolTip="將 dz_w3_plugin.ini 與 Save 資料夾完整打包備份至 Backups\RpgSaves" />
+                        <Button x:Name="diffSavesButton" Content="比對備份差異…" Click="DiffSnapshot_Click" Margin="0,4,8,4" ToolTip="選取一份既有 .zip 存檔快照，與目前最新存檔逐筆比對新增、修改與已刪除項目" />
+                        <Button x:Name="restoreSavesButton" Content="還原備份…" Click="RestoreSnapshot_Click" Margin="0,4,8,4" ToolTip="選擇既有 .zip 存檔快照還原（原 dz_w3_plugin.ini 會自動建立 .bak 備份）" />
+                        <Button x:Name="exportMapGroupPackButton" Content="匯出單圖存檔包…" Click="ExportMapGroupPack_Click" Margin="0,4,8,4" ToolTip="僅匯出目前「地圖群組」篩選所選單一地圖的 INI 鍵值與 Save 資料夾，方便單獨備份或分享給隊友" />
+                        <Button x:Name="importMapGroupPackButton" Content="合併匯入單圖包…" Click="ImportMapGroupPack_Click" Margin="0,4,8,4" ToolTip="將單一地圖存檔壓縮包無損合併匯入，絕不清除或覆蓋其他地圖的存檔進度" />
+                        <Button x:Name="openSaveFolderButton" Content="開啟 Save 資料夾" Click="OpenSaveFolder_Click" Margin="0,4,8,4" />
+                        <Button x:Name="openBackupFolderButton" Content="備份資料夾" Click="OpenBackupFolder_Click" Margin="0,4,12,4" />
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,10,4">
+                            <TextBlock Text="地圖群組：" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="saveMapGroupBox" Width="148" SelectedIndex="0" SelectionChanged="Filter_Changed" AutomationProperties.Name="RPG 地圖群組篩選" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,10,4">
+                            <TextBlock Text="分類：" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="saveCategoryBox" Width="154" SelectedIndex="0" SelectionChanged="Filter_Changed" AutomationProperties.Name="RPG 存檔分類篩選">
+                                <ComboBoxItem Content="全部項目" />
+                                <ComboBoxItem Content="伺服器存檔 (SSV)" />
+                                <ComboBoxItem Content="商城道具／附加 (SPA)" />
+                                <ComboBoxItem Content="成就與統計" />
+                                <ComboBoxItem Content="Save 本地檔案" />
+                                <ComboBoxItem Content="其他平台鍵值" />
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,4">
+                            <TextBlock Text="搜尋：" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <TextBox x:Name="saveSearchBox" Width="160" TextChanged="Search_TextChanged" AutomationProperties.Name="搜尋存檔鍵名或內容" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <CheckBox x:Name="autoBackupSavesBox" Content="偵測存檔變更時自動建立滾動快照（保留最近 15 份 AutoRpgSave，絕不覆蓋手動備份）" IsChecked="{Binding AutoBackupRpgSaves, Mode=TwoWay}" Click="AutoBackupSavesBox_Click" Margin="0,6,0,2" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,12">
+                <WrapPanel VerticalAlignment="Center">
+                    <TextBlock Text="聯機樓層存檔遷移：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,4,8,4" />
+                    <ComboBox x:Name="fromSlotBox" Width="120" SelectedIndex="0" Margin="0,4,6,4" AutomationProperties.Name="來源樓層" />
+                    <TextBlock Text="→" VerticalAlignment="Center" Margin="0,4,6,4" Foreground="{StaticResource MutedBrush}" />
+                    <ComboBox x:Name="toSlotBox" Width="120" SelectedIndex="1" Margin="0,4,10,4" AutomationProperties.Name="目標樓層" />
+                    <CheckBox x:Name="overwriteSlotBox" Content="覆蓋目標樓層既有同名鍵值" IsChecked="True" VerticalAlignment="Center" Margin="0,4,10,4" />
+                    <CheckBox x:Name="scopeSlotToMapGroupBox" Content="僅遷移上方選取的地圖群組" IsChecked="False" VerticalAlignment="Center" Margin="0,4,10,4" />
+                    <Button x:Name="migrateSlotButton" Content="一鍵遷移樓層存檔" Click="MigrateSlot_Click" Padding="10,4" Margin="0,4,0,4" ToolTip="將來源樓層（如單機 1 樓 Slot 0）的所有 SSV／SPA／成就鍵值複製到聯機所在樓層（如 2 樓 Slot 1）" />
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="296" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource ListCard}">
+                <ListView x:Name="saveListView" SelectionMode="Single" Margin="0" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectionChanged="SaveList_SelectionChanged">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="地圖／群組" Width="120" DisplayMemberBinding="{Binding MapGroup}" />
+                            <GridViewColumn Header="類別" Width="125" DisplayMemberBinding="{Binding CategoryDisplay}" />
+                            <GridViewColumn Header="樓層" Width="110" DisplayMemberBinding="{Binding SlotDisplay}" />
+                            <GridViewColumn Header="鍵名／相對路徑" Width="210" DisplayMemberBinding="{Binding Key}" />
+                            <GridViewColumn Header="內容／檔案資訊" Width="230" DisplayMemberBinding="{Binding ValuePreview}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="12">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock x:Name="editorHeadingText" Text="平台 INI 鍵值編輯" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,8" />
+
+                        <StackPanel x:Name="iniEditorPanel">
+                            <TextBlock Text="INI 區段 (Section)" Style="{StaticResource Caption}" Margin="0,0,0,4" />
+                            <TextBox x:Name="editSectionBox" Text="DzAPI" Margin="0,0,0,8" AutomationProperties.Name="INI 區段名稱" />
+                            <TextBlock Text="存檔鍵名 (Key，如 SSV-0-HeroLv)" Style="{StaticResource Caption}" Margin="0,0,0,4" />
+                            <TextBox x:Name="editKeyBox" Margin="0,0,0,8" AutomationProperties.Name="存檔鍵名" />
+                            <TextBlock Text="存檔數值 (Value)" Style="{StaticResource Caption}" Margin="0,0,0,4" />
+                            <TextBox x:Name="editValueBox" MinHeight="64" MaxHeight="130" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10" AutomationProperties.Name="存檔數值" />
+                            <WrapPanel>
+                                <Button x:Name="saveIniKeyButton" Content="新增／更新鍵值" Click="SaveIniKey_Click" Style="{StaticResource PrimaryButton}" Padding="10,4" Margin="0,0,8,6" />
+                                <Button x:Name="newIniKeyButton" Content="清空新增" Click="ClearEditor_Click" Padding="10,4" Margin="0,0,8,6" />
+                                <Button x:Name="deleteIniKeyButton" Content="刪除鍵值" Click="DeleteIniKey_Click" IsEnabled="False" Padding="10,4" Margin="0,0,0,6" />
+                            </WrapPanel>
+                            <TextBlock Text="提示：寫入時自動保留原始編碼並更新 dz_w3_plugin.ini.bak 備份。建議在魔獸關閉或返回主選單時修改。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="localFilePanel" Visibility="Collapsed">
+                            <TextBlock Text="檔案相對路徑" Style="{StaticResource Caption}" />
+                            <TextBlock x:Name="localFilePathText" Text="—" FontWeight="SemiBold" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,8" />
+                            <TextBlock Text="大小與修改時間" Style="{StaticResource Caption}" />
+                            <TextBlock x:Name="localFileMetaText" Text="—" FontSize="12" Margin="0,2,0,10" />
+                            <Button x:Name="revealLocalSaveButton" Content="在檔案總管中顯示" Click="RevealLocalSave_Click" HorizontalAlignment="Left" Padding="10,4" Margin="0,0,0,10" />
+                            <TextBlock Text="純文字預覽（.txt / .pld / .sav）" Style="{StaticResource Caption}" Margin="0,0,0,4" />
+                            <Border Background="#FF1C2331" CornerRadius="8" Padding="8" MinHeight="120" MaxHeight="220">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <TextBlock x:Name="localFilePreviewText" Text="（二進位存檔或無文字預覽）" Foreground="#FFD8E1EE" FontFamily="Consolas, Microsoft JhengHei UI" FontSize="11.5" TextWrapping="Wrap" />
+                                </ScrollViewer>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Style="{StaticResource StatusBarCard}" Padding="12,9" Margin="0,10,0,0">
+            <DockPanel>
+                <TextBlock x:Name="saveCountText" DockPanel.Dock="Right" Text="共 0 筆存檔項目" Style="{StaticResource Caption}" />
+                <TextBlock x:Name="saveStatusText" Text="就緒" Style="{StaticResource Caption}" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

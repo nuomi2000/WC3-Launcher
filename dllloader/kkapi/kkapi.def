@@ -1,0 +1,6 @@
+LIBRARY "kkapi"
+EXPORTS
+    ??4_Init_locks@std@@QAEAAV01@ABV01@@Z=@InitLocksAssign@12 @1
+    Initialize @2
+    PluginName @3
+    OpenDzGetExtendedRegisteredCount @4

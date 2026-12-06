@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>..\..\SharedUI\AppIcon.ico</ApplicationIcon>
+    <AssemblyVersion>1.35.0.0</AssemblyVersion>
+    <FileVersion>1.35.0.0</FileVersion>
+    <Version>1.35.0</Version>
+    <SatelliteResourceLanguages>zh-Hant</SatelliteResourceLanguages>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RegressionTests" />
+    <EmbeddedResource Include="InstallerCleanup.ps1" />
+    <EmbeddedResource Include="..\..\scripts\ydwe-slim.txt" LogicalName="war3apienvWPF.ydwe-slim.txt" />
+    <EmbeddedResource Include="..\..\scripts\obsolete-resources.txt" LogicalName="war3apienvWPF.obsolete-resources.txt" />
+    <EmbeddedResource Include="..\..\SharedUI\AppIcon.ico" LogicalName="WC3.AppIcon.ico" />
+    <Page Include="..\..\SharedUI\Theme.xaml" Link="Themes\Theme.xaml" />
+    <Page Include="..\..\SharedUI\ConfirmationDialog.xaml" Link="Themes\ConfirmationDialog.xaml" />
+    <Compile Include="..\..\SharedUI\ConfirmationDialog.xaml.cs" Link="Themes\ConfirmationDialog.xaml.cs" />
+    <Compile Include="..\..\SharedUI\ShellLinkHelper.cs" Link="Themes\ShellLinkHelper.cs" />
+    <Compile Include="..\..\SharedUI\RuntimePathHash.cs" Link="Themes\RuntimePathHash.cs" />
+    <Resource Include="..\..\SharedUI\AnimeBackground.png" Link="Themes\AnimeBackground.png" />
+    <Resource Include="..\..\SharedUI\AppIcon.png" Link="Themes\AppIcon.png" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <_UnusedRuntimeDllList>;System.Windows.Forms;System.Windows.Forms.Design;System.Windows.Forms.Design.Editors;System.Windows.Forms.Primitives;WindowsFormsIntegration;Microsoft.VisualBasic.Forms;Microsoft.VisualBasic.Core;Microsoft.VisualBasic;System.Design;System.Drawing.Design;System.Windows.Controls.Ribbon;PresentationFramework.Luna;PresentationFramework.Royale;System.Data.Common;System.Data.DataSetExtensions;System.Data;PresentationFramework-SystemData;System.Transactions.Local;System.Transactions;System.DirectoryServices;System.Diagnostics.EventLog.Messages;System.Private.DataContractSerialization;Microsoft.CSharp;System.Dynamic.Runtime;System.Net.HttpListener;System.Threading.Tasks.Dataflow;System.Net.Mail;System.CodeDom;System.Formats.Tar;System.Net.WebSockets;System.Net.WebSockets.Client;System.Threading.Channels;System.Net.Http.Json;System.Net.Ping;System.Reflection.DispatchProxy;System.Web.HttpUtility;System.Web;System.Net.WebProxy;System.Runtime.InteropServices.JavaScript;System.ServiceModel.Web;System.ServiceProcess;System.Security.Cryptography.OpenSsl;System.Net.Quic;</_UnusedRuntimeDllList>
+  </PropertyGroup>
+
+  <Target Name="RemoveUnusedCompileReferences" AfterTargets="ResolveAssemblyReferences;FindReferenceAssembliesForReferences" BeforeTargets="MarkupCompilePass1;MarkupCompilePass2;GenerateTemporaryTargetAssembly;CoreCompile">
+    <ItemGroup>
+      <ReferencePath Remove="@(ReferencePath)" Condition="$(_UnusedRuntimeDllList.Contains(';%(Filename);'))" />
+      <ReferenceDependencyPaths Remove="@(ReferenceDependencyPaths)" Condition="$(_UnusedRuntimeDllList.Contains(';%(Filename);'))" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="RemoveUnusedRuntimePackAssets" AfterTargets="ResolveRuntimePackAssets;ComputeFilesToPublish;PrepareForBundle" Condition="'$(PublishSingleFile)' == 'true'">
+    <ItemGroup>
+      <RuntimePackAsset Remove="@(RuntimePackAsset)" Condition="$(_UnusedRuntimeDllList.Contains(';%(Filename);')) or $(_UnusedRuntimeDllList.Contains(';$([System.String]::Copy('%(Filename)').Replace('.resources', ''));'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="$(_UnusedRuntimeDllList.Contains(';%(Filename);')) or $(_UnusedRuntimeDllList.Contains(';$([System.String]::Copy('%(Filename)').Replace('.resources', ''));'))" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="$(_UnusedRuntimeDllList.Contains(';%(Filename);')) or $(_UnusedRuntimeDllList.Contains(';$([System.String]::Copy('%(Filename)').Replace('.resources', ''));'))" />
+      <FilesToBundle Remove="@(FilesToBundle)" Condition="$(_UnusedRuntimeDllList.Contains(';%(Filename);')) or $(_UnusedRuntimeDllList.Contains(';$([System.String]::Copy('%(Filename)').Replace('.resources', ''));'))" />
+    </ItemGroup>
+  </Target>
+</Project>

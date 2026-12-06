@@ -1,0 +1,46 @@
+# Toolchains & build outputs
+.tools/
+artifacts/
+TestResults/
+**/.vs/
+
+# Managed (.NET / WPF) build outputs
+war3launcherWPF/**/bin/
+war3launcherWPF/**/obj/
+war3apienvWPF/**/bin/
+war3apienvWPF/**/obj/
+tests/**/bin/
+tests/**/obj/
+
+# Native (C++ / MSBuild / CMake) build outputs
+dllloader/**/obj/
+dllloader/**/Debug/
+dllloader/**/Release/
+dllloader/**/x64/
+dllloader/**/Win32/
+plugin/**/bin/
+plugin/**/obj/
+plugin/**/Debug/
+plugin/**/Release/
+plugin/**/x64/
+plugin/**/Win32/
+
+# IDE, debug symbols, logs & archives
+*.user
+*.suo
+*.pdb
+*.log
+*.iobj
+*.ipdb
+*.pch
+*.tlog
+*.res
+*.zip
+
+# Excluded proprietary / third-party binary assets & generated runtime staging
+FULLPACK/
+runtime/
+plugin/Game.dll
+plugin/StormLib/storm.dll/
+dllloader/kkapi/assets/*.bin
+dllloader/kkapi_local_plugin/assets/*.bin

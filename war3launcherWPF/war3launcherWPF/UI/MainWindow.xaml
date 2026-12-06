@@ -1,0 +1,269 @@
+<Window Icon="/war3launcherWPF;component/Themes/AppIcon.png" x:Class="war3launcherWPF.MainWindow" xmlns:local="clr-namespace:war3launcherWPF" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="魔獸啟動器" Width="1120" Height="760" MinWidth="1000" MinHeight="620" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResizeWithGrip" Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Microsoft JhengHei UI, Segoe UI" FontSize="13" Loaded="MainWindow_Loaded" PreviewKeyDown="Window_PreviewKeyDown" UseLayoutRounding="True">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="ReadyPanel" TargetType="Grid">
+                <Setter Property="IsEnabled" Value="False" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsLoading}" Value="False">
+                        <Setter Property="IsEnabled" Value="True" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Border Background="{StaticResource CanvasBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.RowSpan="3" Width="380" HorizontalAlignment="Right" IsHitTestVisible="False">
+                <Border.Background>
+                    <ImageBrush ImageSource="/war3launcherWPF;component/Themes/AnimeBackground.png" Stretch="UniformToFill" Viewbox="0,0.23,1,0.77" AlignmentX="Right" />
+                </Border.Background>
+            </Border>
+            <Border Grid.RowSpan="3" IsHitTestVisible="False">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#FFF3F6FB" Offset="0" />
+                        <GradientStop Color="#FFF3F6FB" Offset="0.60" />
+                        <GradientStop Color="#E8F3F6FB" Offset="0.72" />
+                        <GradientStop Color="#00F3F6FB" Offset="0.86" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <Grid Background="#F5F3F6FB" MouseLeftButtonDown="Label_MouseDown">
+                <StackPanel Orientation="Horizontal" Margin="24,0" VerticalAlignment="Center"><Image Source="/war3launcherWPF;component/Themes/AppIcon.png" Width="24" Height="24" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="魔獸啟動器" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" FontSize="12" /></StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,4">
+                    <Button x:Name="hideToTrayButton" Content="▽" Click="HideToTray_Click" Style="{StaticResource ChromeButton}" ToolTip="縮至系統匣" />
+                    <Button Content="—" Click="Minimize_Click" Style="{StaticResource ChromeButton}" ToolTip="最小化" />
+                    <Button x:Name="btnClose" Content="✕" Click="btnClose_Click" Style="{StaticResource ChromeButton}" ToolTip="關閉" />
+                </StackPanel>
+            </Grid>
+            <Grid x:Name="pageLayout" Grid.Row="1" Margin="20,18,280,14" Style="{StaticResource ReadyPanel}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid x:Name="pageHost" Grid.Column="2">
+                    <ScrollViewer x:Name="settingsPage" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="遊戲設定" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <TextBlock Text="玩家資料、遊戲功能與魔獸內建選項" Style="{StaticResource PageSubtitle}" />
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <ContentControl Content="玩家設定" Tag="&#xE77B;" Style="{StaticResource SectionHeader}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="16" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="玩家名稱" Style="{StaticResource Caption}" Margin="0,0,0,6" />
+                                            <TextBox x:Name="textBox1" Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus" AutomationProperties.Name="玩家名稱" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="啟動模式" Style="{StaticResource Caption}" Margin="0,0,0,6" />
+                                            <ComboBox x:Name="comboBox1" SelectedIndex="{Binding ModeIndex}" AutomationProperties.Name="啟動模式">
+                                                <ComboBoxItem Content="穩定模式（OpenGL）" />
+                                                <ComboBoxItem Content="性能模式（Direct3D 9）" />
+                                                <ComboBoxItem Content="相容模式（Direct3D 8）" />
+                                            </ComboBox>
+                                        </StackPanel>
+                                    </Grid>
+                                    <CheckBox x:Name="minimizeToTrayBox" Content="最小化時自動縮至系統匣（背景保持快捷鍵與實時熱加載）" IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" Margin="0,10,0,0" ToolTip="勾選後點擊最小化會收納至右下角系統匣，亦可隨時點標題列「▽」縮至系統匣。" />
+                                    <Border BorderBrush="#FFE8EDF5" BorderThickness="0,1,0,0" Margin="0,10,0,0" Padding="0,10,0,0">
+                                        <WrapPanel VerticalAlignment="Center">
+                                            <TextBlock Text="命名設定方案：" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,2,6,2" />
+                                            <ComboBox x:Name="launcherProfileCombo" Width="148" SelectionChanged="LauncherProfileCombo_SelectionChanged" Margin="0,2,6,2" AutomationProperties.Name="選擇啟動器設定方案" />
+                                            <Button x:Name="applyLauncherProfileButton" Content="套用方案" Click="ApplyLauncherProfile_Click" Padding="10,3" MinHeight="28" FontSize="12" Margin="0,2,10,2" ToolTip="載入並套用選取的完整啟動器設定方案（亦可在右下角系統匣選單一鍵切換）" />
+                                            <TextBox x:Name="launcherProfileNameBox" Width="136" Margin="0,2,6,2" ToolTip="輸入方案名稱（如：天梯對戰、RPG 掛機）以另存或更新目前設定" AutomationProperties.Name="設定方案名稱" />
+                                            <Button x:Name="saveLauncherProfileButton" Content="另存／更新方案" Click="SaveLauncherProfile_Click" Padding="10,3" MinHeight="28" FontSize="12" Margin="0,2,6,2" />
+                                            <Button x:Name="deleteLauncherProfileButton" Content="刪除" Click="DeleteLauncherProfile_Click" Padding="10,3" MinHeight="28" FontSize="12" Margin="0,2,0,2" />
+                                        </WrapPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,10">
+                                        <Button x:Name="hotkeyOverviewButton" DockPanel.Dock="Right" Content="快捷鍵總覽" Click="HotkeyOverview_Click" Padding="10,3" FontSize="11.5" Margin="8,0,0,4" VerticalAlignment="Center" ToolTip="檢視所有模組快捷鍵總覽與衝突狀態，並可一鍵跳轉至對應設定頁。" />
+                                        <WrapPanel VerticalAlignment="Center">
+                                            <ContentControl Content="遊戲功能" Tag="&#xE7FC;" Style="{StaticResource SectionHeader}" Margin="0,0,10,4" />
+                                            <Border Style="{StaticResource HotReloadBadge}" Margin="0,0,6,4" ToolTip="物品欄改鍵、智能施法總開關，以及所有已啟用功能的齒輪子頁內部設定，在遊戲運行時變更會自動實時熱加載生效。">
+                                                <TextBlock Text="⚡ 子頁與改鍵／施法即時生效" Style="{StaticResource HotReloadBadgeText}" />
+                                            </Border>
+                                            <Border Style="{StaticResource RestartBadge}" Margin="0,0,0,4" ToolTip="除物品欄改鍵與智能施法外，其餘主頁功能總開關在下次啟動魔獸時生效。">
+                                                <TextBlock Text="🔄 其餘總開關重啟生效" Style="{StaticResource RestartBadgeText}" />
+                                            </Border>
+                                        </WrapPanel>
+                                    </DockPanel>
+                                    <WrapPanel Margin="0,0,0,12">
+                                        <TextBlock Text="快速情境配置：" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,4" />
+                                        <Button x:Name="presetRecommendedButton" Content="推薦輔助（一般／RPG）" Click="PresetRecommended_Click" Padding="10,3" MinHeight="28" FontSize="12" Margin="0,0,6,4" ToolTip="啟用遊戲輔助、物品欄改鍵、智能施法、顯示資源、全螢幕切換、記憶體優化、崩潰追蹤、限制權限與平台玩家名稱；關閉開圖與平台模擬。各子頁內部設定完全保留。" />
+                                        <Button x:Name="presetSoloRpgButton" Content="單機全開（含開圖／平台模擬）" Click="PresetSoloRpg_Click" Padding="10,3" MinHeight="28" FontSize="12" Margin="0,0,6,4" ToolTip="在推薦輔助基礎上，額外開啟開圖功能、平台參數模擬與交易顯示（適合單人 RPG／防守圖測試）。各子頁內部設定完全保留。" />
+                                        <Button x:Name="presetPureButton" Content="純淨對戰（僅基礎優化）" Click="PresetPure_Click" Padding="10,3" MinHeight="28" FontSize="12" Margin="0,0,0,4" ToolTip="關閉遊戲輔助、改鍵、智能施法、開圖、顯示資源、交易顯示與平台模擬；僅保留全螢幕切換、記憶體優化、崩潰追蹤與限制權限。各子頁內部設定完全保留。" />
+                                    </WrapPanel>
+                                    <UniformGrid Columns="2">
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button x:Name="wfeSettingsButton" DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" ToolTip="遊戲輔助設定" Click="WfeSettings_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="遊戲輔助" ToolTip="查看「遊戲輔助」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="checkBox1" Content="遊戲輔助" IsChecked="{Binding CheatEnabled}" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button x:Name="invHotkeySettingsButton" DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="HotkeySettings_Click" ToolTip="物品欄改鍵設定" AutomationProperties.Name="物品欄改鍵設定" Style="{StaticResource HelpButtonStyle}"/>
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="物品欄改鍵" ToolTip="查看「物品欄改鍵」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <Border DockPanel.Dock="Right" Style="{StaticResource HotReloadBadge}" Padding="6,1" Margin="0,0,4,0" ToolTip="總開關與內部設定支援實時熱加載生效"><TextBlock Text="⚡ 即時" Style="{StaticResource HotReloadBadgeText}" FontSize="10.5"/></Border>
+                                            <CheckBox x:Name="checkBox2" Content="物品欄改鍵" IsChecked="{Binding InvEnabled}" Checked="CheckBox2_Checked" Unchecked="CheckBox2_Unchecked" ToolTip="開關與內部設定變更後實時熱加載生效。" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button x:Name="skillHotkeySettingsButton" DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="HotkeySettings_Click" ToolTip="智能施法設定" AutomationProperties.Name="智能施法設定" Style="{StaticResource HelpButtonStyle}"/>
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="智能施法" ToolTip="查看「智能施法」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <Border DockPanel.Dock="Right" Style="{StaticResource HotReloadBadge}" Padding="6,1" Margin="0,0,4,0" ToolTip="總開關與內部設定支援實時熱加載生效"><TextBlock Text="⚡ 即時" Style="{StaticResource HotReloadBadgeText}" FontSize="10.5"/></Border>
+                                            <CheckBox x:Name="checkBox3" Content="智能施法" IsChecked="{Binding SkillEnabled}" Checked="CheckBox3_Checked" Unchecked="CheckBox3_Unchecked" ToolTip="開關與內部設定變更後實時熱加載生效。" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button x:Name="mapRevealSettingsButton" DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="MapRevealSettings_Click" ToolTip="開圖功能設定" AutomationProperties.Name="開圖功能設定" Style="{StaticResource HelpButtonStyle}"/>
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="開圖功能" ToolTip="查看「開圖功能」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="checkBox4" Content="開圖功能" IsChecked="{Binding MapHackEnabled}" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button x:Name="unitInfoSettingsButton" DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="UnitInfoSettings_Click" ToolTip="顯示資源設定" AutomationProperties.Name="顯示資源設定" Style="{StaticResource HelpButtonStyle}"/>
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="顯示資源" ToolTip="查看「顯示資源」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="checkBox5" Content="顯示資源" IsChecked="{Binding ShowUnitInfoEnabled}" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="限制權限" ToolTip="查看「限制權限」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="checkBox6" Content="限制權限" IsChecked="{Binding LimitAppPermissionsEnabled}" Click="LimitPermissions_Click" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button x:Name="tradeSettingsButton" DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="TradeSettings_Click" ToolTip="交易顯示設定" AutomationProperties.Name="交易顯示設定" Style="{StaticResource HelpButtonStyle}" />
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="交易顯示" ToolTip="查看「交易顯示」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="checkBox7" Content="交易顯示" IsChecked="{Binding ShowTradeEnabled}" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button x:Name="fullscreenSettingsButton" DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="FullscreenSettings_Click" ToolTip="全螢幕切換設定" AutomationProperties.Name="全螢幕切換設定" Style="{StaticResource HelpButtonStyle}" />
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="全螢幕切換" ToolTip="查看「全螢幕切換」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="checkBox8" Content="全螢幕切換" IsChecked="{Binding FullScreenSwitcherEnabled}" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="崩潰追蹤" ToolTip="查看「崩潰追蹤」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="checkBox10" Content="崩潰追蹤" IsChecked="{Binding CrashTrackingEnabled}" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button x:Name="memorySettingsButton" DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="MemorySettings_Click" ToolTip="記憶體優化設定" AutomationProperties.Name="記憶體優化設定" Style="{StaticResource HelpButtonStyle}"/>
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="記憶體優化" ToolTip="查看「記憶體優化」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="checkBox11" Content="記憶體優化" IsChecked="{Binding MemoryOptimizationEnabled}" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="平台玩家名稱相容" ToolTip="查看「平台玩家名稱相容」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="platformPlayerNameBox" Content="平台玩家名稱相容" IsChecked="{Binding PlatformPlayerNameEnabled, Mode=TwoWay}" ToolTip="補足 DzAPI／EX 平台玩家名稱，以及舊平台缺失的本地資料保存入口。保存後下次啟動遊戲生效。" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,14,2">
+                                            <Button x:Name="platformSettingsButton" DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="PlatformSettings_Click" ToolTip="平台參數模擬設定" AutomationProperties.Name="平台參數模擬設定" Style="{StaticResource HelpButtonStyle}" />
+                                            <Button DockPanel.Dock="Right" Content="?" Tag="平台參數模擬" ToolTip="查看「平台參數模擬」功能說明" Click="ShowFeatureInfo_Click" Style="{StaticResource HelpButtonStyle}" />
+                                            <CheckBox x:Name="platformLocalValuesBox" Content="平台參數模擬" IsChecked="{Binding PlatformLocalValuesEnabled, Mode=TwoWay}" ToolTip="本地模擬平台參數；點齒輪調整各項回傳值。保存後下次啟動遊戲生效。" />
+                                        </DockPanel>
+                                    </UniformGrid>
+
+                                </StackPanel>
+                            </Border>
+                            <local:War3OptionsPanel ExcludedNames="maxfps,refreshrate,autosaveReplay,healthbars,herobar,multiboardon" x:Name="war3OptionsPanel" Margin="0,14,0,0" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+                <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Border Padding="4,6" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="工作空間" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="12,0,0,10" />
+                            <Grid Margin="4,0,4,10">
+                                <TextBox x:Name="navSearchBox" Padding="8,5" FontSize="12" TextChanged="NavSearchBox_TextChanged" PreviewKeyDown="NavSearchBox_PreviewKeyDown" ToolTip="輸入關鍵字（如 FPS、血條、鏡頭、改鍵、截圖、房間雷達、APM、密碼）快速跳轉至對應設定頁（Ctrl+F／Ctrl+K）" AutomationProperties.Name="搜尋設定與功能" />
+                                <TextBlock Text="&#xE721; 搜尋設定…" FontFamily="Segoe UI, Segoe MDL2 Assets" FontSize="11.5" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="10,0,0,0" IsHitTestVisible="False">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, ElementName=navSearchBox}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                            <Popup x:Name="navSearchPopup" PlacementTarget="{Binding ElementName=navSearchBox}" Placement="Bottom" HorizontalOffset="-8" StaysOpen="False" AllowsTransparency="True" Width="296">
+                                <Border Background="#FFFFFF" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="6" Margin="8,4,8,14" Effect="{StaticResource PopupShadow}">
+                                    <ListBox x:Name="navSearchList" MaxHeight="260" BorderThickness="0" Background="Transparent" PreviewMouseLeftButtonUp="NavSearchList_MouseUp" PreviewKeyDown="NavSearchList_PreviewKeyDown">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="4,3">
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextBrush}" />
+                                                    <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Border>
+                            </Popup>
+                            <Button x:Name="settingsButton" Uid="&#xE713;" Content="遊戲設定" Click="Settings_Click" Tag="Selected" ToolTip="玩家名稱、啟動模式、功能總開關與魔獸內建選項" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="optimizationButton" Uid="&#xE9D9;" Content="遊戲優化" Click="Optimization_Click" ToolTip="FPS 解鎖、幀率上限、寬螢幕、啟動視窗模式、滑鼠鎖定與錄像重播" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="button7" Uid="&#xE707;" Content="地圖管理器" Click="button7_Click" ToolTip="瀏覽與搜尋地圖、一鍵進圖測試、提取隱藏英雄密碼與內建 MPQ／JASS 編輯器" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="button8" Uid="&#xE74C;" Content="模組與插件" Click="button8_Click" ToolTip="管理與匯入 Extensions／Mods 內的模組與插件" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="replaysButton" Uid="&#xE768;" Content="錄像管理" Click="Replays_Click" ToolTip="瀏覽與解析 .w3g／.nwg 錄像詳情、APM 統計、玩家陣容、聊天紀錄與格式轉換" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="screenshotsButton" Uid="&#xEB9F;" Content="遊戲截圖" Click="Screenshots_Click" ToolTip="瀏覽 Screenshots 截圖相簿、一鍵複製剪貼簿與 TGA 批次轉 PNG" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="rpgSavesButton" Uid="&#xE74E;" Content="存檔管理" Click="RpgSaves_Click" ToolTip="管理本地 DzAPI 平台存檔（dz_w3_plugin.ini）與 Save 檔案、樓層遷移及快照備份" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="lanAssistantButton" Uid="&#xE839;" Content="聯機助手" Click="LanAssistant_Click" ToolTip="Radmin VPN／Tailscale 虛擬網卡偵測、連接埠與防火牆檢測修復、跨網段廣播與房主 IP 直連" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="button4" Uid="&#xE9E9;" Content="進階設定" Click="button4_Click" ToolTip="啟動器插件開關、Allow Local Files 本地檔案與系統關聯設定" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="button2" Uid="&#xE8C8;" Content="複製文字" Click="button2_Click" ToolTip="中文多行發話、遊戲內快捷發話與單位資訊模板" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="button3" Uid="&#xE8D2;" Content="疊字修復" Click="button3_Click" ToolTip="手動刷新字體快捷鍵與定時自動修復疊字" Margin="0,0,0,18" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="button11" Uid="&#xE8B7;" Content="模組資料夾" Click="button11_Click" Visibility="Collapsed" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="button12" Uid="&#xE838;" Content="地圖資料夾" Click="button12_Click" Visibility="Collapsed" Margin="0,0,0,18" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="button9" Uid="&#xE77B;" Content="汽水好胖" Click="button9_Click" ToolTip="開啟汽水好胖的 Steam 個人檔案" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="button6" Uid="&#xE777;" Content="重置設定" Click="button6_Click" ToolTip="將玩家設定、遊戲功能與進階設定恢復為安全預設值" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="exportConfigButton" Uid="&#xEDE1;" Content="匯出設定" Click="ExportConfig_Click" ToolTip="將目前啟動器完整設定匯出為 JSON 備份檔" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="importConfigButton" Uid="&#xE8E5;" Content="匯入設定" Click="ImportConfig_Click" ToolTip="從 JSON 備份檔匯入並套用啟動器完整設定" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="exportDiagButton" Uid="&#xE9F5;" Content="匯出診斷包" Click="ExportDiag_Click" ToolTip="打包目前設定、模組清單與最近日誌為 ZIP 診斷壓縮包" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                            <Button x:Name="openLogsButton" Uid="&#xE8A5;" Content="日誌資料夾" Click="OpenLogs_Click" ToolTip="開啟 Logs 日誌資料夾，檢視啟動器與遊戲診斷紀錄" Margin="0,0,0,8" Style="{StaticResource NavigationButton}" />
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </Grid>
+            <Border Grid.Row="2" Background="#F5F7FAFE" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="24,16">
+                <Grid Style="{StaticResource ReadyPanel}">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="RADMIN VPN" FontSize="10" Foreground="{StaticResource MutedBrush}" />
+                            <TextBlock x:Name="radminStatusValue" Text="{Binding RadminStatusText, FallbackValue=檢查中…}" Foreground="{Binding RadminStatusColor}" FontSize="12" Margin="0,4,0,0" />
+                        </StackPanel>
+                        <Button x:Name="toggleRadminButton" Content="{Binding RadminButtonText, FallbackValue=啟動}" Command="{Binding ToggleRadminCommand}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                        <StackPanel Margin="0,0,10,0" VerticalAlignment="Center">
+                            <TextBlock Text="虛擬網卡 IP" FontSize="10" Foreground="{StaticResource MutedBrush}" />
+                            <TextBlock x:Name="virtualIpStatusValue" Text="{Binding VirtualIpText, FallbackValue=未偵測到虛擬 IP}" FontSize="11.5" Margin="0,4,0,0" />
+                        </StackPanel>
+                        <Button x:Name="copyVirtualIpButton" Content="複製 IP" Click="CopyVirtualIp_Click" IsEnabled="{Binding HasVirtualIp, FallbackValue=False}" VerticalAlignment="Center" Padding="10,4" Margin="0,0,8,0" ToolTip="複製目前偵測到的 Radmin VPN／Tailscale 虛擬網卡 IPv4 位址" />
+                        <Button x:Name="openLanAssistantButton" Content="聯機助手" Click="LanAssistant_Click" VerticalAlignment="Center" Padding="10,4" ToolTip="開啟局域網與聯機診斷助手（即時房間探測雷達、多網卡廣播強化、直連房主 IP 與防火牆修復）" />
+                        <Border x:Name="war3MemBadgeBorder" Visibility="Collapsed" CornerRadius="6" Padding="8,3" Margin="8,0,0,0" VerticalAlignment="Center" Background="#FFEAF3FF" BorderBrush="#FFB8D4FF" BorderThickness="1" Cursor="Hand" MouseLeftButtonUp="MemorySettings_Click" ToolTip="點擊檢視執行中魔獸記憶體水位與記憶體優化設定">
+                            <TextBlock x:Name="war3MemBadgeText" Text="War3 0 MB" FontSize="11" FontWeight="SemiBold" Foreground="#FF1B5EBE" />
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button x:Name="button5" Content="保存設定" Click="button5_Click" ToolTip="保存目前啟動器設定（Ctrl+S）" Margin="0,0,10,0" />
+                        <Button x:Name="button1" Content="啟動魔獸" Click="button1_Click" Style="{StaticResource PrimaryButton}" MinWidth="170" Height="40" FontSize="14" />
+                    </StackPanel>
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding RuntimeSettingsStatus}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

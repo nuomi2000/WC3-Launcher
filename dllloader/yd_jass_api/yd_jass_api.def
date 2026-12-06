@@ -1,0 +1,5 @@
+LIBRARY "yd_jass_api"
+EXPORTS
+    AddJApi @1
+    Initialize @2
+    PluginName @3

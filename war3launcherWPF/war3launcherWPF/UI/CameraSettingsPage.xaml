@@ -1,0 +1,63 @@
+<UserControl x:Class="war3launcherWPF.CameraSettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:war3launcherWPF">
+ <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></UserControl.Resources>
+ <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><DockPanel Margin="0,0,0,16"><Button x:Name="backButton" DockPanel.Dock="Right" Content="返回遊戲設定" Click="Back_Click" VerticalAlignment="Top"/><StackPanel><WrapPanel VerticalAlignment="Center"><TextBlock Text="鏡頭設定" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/><Border Style="{StaticResource HotReloadBadge}" Margin="0,2,0,2"><TextBlock Text="⚡ 實時熱加載" Style="{StaticResource HotReloadBadgeText}"/></Border></WrapPanel><TextBlock Text="距離調整共用目前鏡頭與上下限；已啟用功能的內部設定變更後實時熱加載生效。" Style="{StaticResource Caption}" Margin="0,6,0,0"/></StackPanel></DockPanel><ScrollViewer x:Name="contentScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,8,0">
+   <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+    <ContentControl Content="鏡頭與距離控制" Tag="&#xE722;" Style="{StaticResource SectionHeader}"/>
+    <CheckBox x:Name="CameraModifiableBox" Content="啟用進階鏡頭數值、滾輪與視角調整（需開啟遊戲輔助）" IsChecked="{Binding Wfe.CameraModifiable}" Margin="0,0,0,10"/>
+    <TextBlock Text="按住對應調整鍵，搭配滾輪或主鍵盤／數字鍵盤的加減鍵。向上滾動為減少，向下為增加；傾斜鍵留白時可直接調整傾斜。已配置的格位、工具或聊天按鍵優先。" Style="{StaticResource Caption}" Margin="0,0,0,12"/>
+    <TextBlock Text="接管鍵會在本場切換地圖鏡頭控制；還原鍵重置鏡頭並取消接管。離開地圖後重設本場狀態。" Style="{StaticResource Caption}" Margin="0,0,0,12"/>
+    <TextBlock Text="啟用鏡頭數值調整時，進圖及還原會使用以下預設值。距離與高度套用時遵守下方的上下限；角度支援負值及整圈數。" Style="{StaticResource Caption}" Margin="0,0,0,10"/>
+    <Border Style="{StaticResource SlotCard}" Padding="10,8" Margin="0,0,0,12">
+     <StackPanel>
+      <TextBlock Text="常用視距快速套用（點擊自動開啟鏡頭調整並匹配遠景裁切 FarZ）：" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/>
+      <WrapPanel>
+       <Button x:Name="camPreset1650Button" Content="1650 原版標準" Tag="1650" Click="DistancePreset_Click" Padding="10,4" FontSize="12" Margin="0,0,8,4"/>
+       <Button x:Name="camPreset2000Button" Content="2000 競技舒適" Tag="2000" Click="DistancePreset_Click" Padding="10,4" FontSize="12" Margin="0,0,8,4"/>
+       <Button x:Name="camPreset2400Button" Content="2400 寬闊視野" Tag="2400" Click="DistancePreset_Click" Padding="10,4" FontSize="12" Margin="0,0,8,4"/>
+       <Button x:Name="camPreset3000Button" Content="3000 RPG 大視野" Tag="3000" Click="DistancePreset_Click" Padding="10,4" FontSize="12" Margin="0,0,0,4"/>
+      </WrapPanel>
+     </StackPanel>
+    </Border>
+    <TextBlock Text="預設鏡頭參數" FontWeight="SemiBold" Margin="0,0,0,8"/>
+    <UniformGrid Columns="2" Margin="0,0,0,4">
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="預設鏡頭距離" Margin="0,0,0,6"/><TextBox x:Name="CameraDefaultDistanceBox" Text="{Binding Wfe.CameraDefaultDistance, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="預設鏡頭高度" Margin="0,0,0,6"/><TextBox x:Name="CameraDefaultHeightBox" Text="{Binding Wfe.CameraDefaultHeight, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="預設鏡頭傾角（度）" Margin="0,0,0,6"/><TextBox x:Name="CameraDefaultInclineBox" Text="{Binding Wfe.CameraDefaultIncline, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="預設鏡頭旋轉（度）" Margin="0,0,0,6"/><TextBox x:Name="CameraDefaultRotationBox" Text="{Binding Wfe.CameraDefaultRotation, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+    </UniformGrid>
+    <TextBlock Text="鏡頭控制快捷鍵" FontWeight="SemiBold" Margin="0,4,0,8"/>
+    <UniformGrid Columns="2" Margin="0,0,0,4">
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="鏡頭接管切換鍵（留白停用）" Margin="0,0,0,6"/><TextBox x:Name="CameraOverrideKeyBox" local:HotkeyBoxBehavior.Mode="Full" Text="{Binding Wfe.CameraOverrideKey, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="還原鏡頭鍵（留白停用）" Margin="0,0,0,6"/><TextBox x:Name="CameraRestoreKeyBox" local:HotkeyBoxBehavior.Mode="Full" Text="{Binding Wfe.CameraRestoreKey, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="距離調整按住鍵" Margin="0,0,0,6"/><TextBox x:Name="CameraDistanceKeyBox" local:HotkeyBoxBehavior.Mode="Full" Text="{Binding Wfe.CameraDistanceKey, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="高度調整按住鍵" Margin="0,0,0,6"/><TextBox x:Name="CameraHeightKeyBox" local:HotkeyBoxBehavior.Mode="Full" Text="{Binding Wfe.CameraHeightKey, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="傾斜調整按住鍵（留白直接調整）" Margin="0,0,0,6"/><TextBox x:Name="CameraInclineKeyBox" local:HotkeyBoxBehavior.Mode="Full" Text="{Binding Wfe.CameraInclineKey, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="旋轉調整按住鍵" Margin="0,0,0,6"/><TextBox x:Name="CameraRotationKeyBox" local:HotkeyBoxBehavior.Mode="Full" Text="{Binding Wfe.CameraRotationKey, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+    </UniformGrid>
+    <TextBlock Text="調整步長與裁切範圍" FontWeight="SemiBold" Margin="0,4,0,8"/>
+    <UniformGrid Columns="2" Margin="0,0,0,6">
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="距離調整步長（0.01–10000）" Margin="0,0,0,6"/><TextBox x:Name="CameraDistanceStepBox" Text="{Binding Wfe.CameraDistanceStep, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="高度調整步長（0.01–10000）" Margin="0,0,0,6"/><TextBox x:Name="CameraHeightStepBox" Text="{Binding Wfe.CameraHeightStep, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="傾斜調整步長（度，0.01–360）" Margin="0,0,0,6"/><TextBox x:Name="CameraInclineStepBox" Text="{Binding Wfe.CameraInclineStep, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="旋轉調整步長（度，0.01–360）" Margin="0,0,0,6"/><TextBox x:Name="CameraRotationStepBox" Text="{Binding Wfe.CameraRotationStep, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="最遠裁切距離 FarZ（100–1000000）" Margin="0,0,0,6"/><TextBox x:Name="CameraFarZBox" Text="{Binding Wfe.CameraFarZ, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="霧效距離 FogZ（100–1000000）" Margin="0,0,0,6"/><TextBox x:Name="CameraFogZBox" Text="{Binding Wfe.CameraFogZ, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="鏡頭距離最小值（1–100000）" Margin="0,0,0,6"/><TextBox x:Name="CameraDistanceMinBox" Text="{Binding Wfe.CameraDistanceMin, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="鏡頭距離最大值（1–100000）" Margin="0,0,0,6"/><TextBox x:Name="CameraDistanceMaxBox" Text="{Binding Wfe.CameraDistanceMax, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,8,10"><TextBlock Text="鏡頭高度最小值（−100000–100000）" Margin="0,0,0,6"/><TextBox x:Name="CameraHeightMinBox" Text="{Binding Wfe.CameraHeightMin, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+     <StackPanel Margin="0,0,0,10"><TextBlock Text="鏡頭高度最大值（−100000–100000）" Margin="0,0,0,6"/><TextBox x:Name="CameraHeightMaxBox" Text="{Binding Wfe.CameraHeightMax, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/></StackPanel>
+    </UniformGrid>
+    <Border BorderBrush="#FFE8EBEF" BorderThickness="0,1,0,0" Padding="0,14,0,0" Margin="0,0,0,12"><StackPanel>
+     <CheckBox x:Name="mapCameraEnabledBox" Content="啟用單鍵拉遠／拉近距離快捷鍵（需開啟開圖功能）" IsChecked="{Binding MapReveal.CameraEnabled}" Margin="0,0,0,10"/>
+     <TextBlock Text="沿用原開圖距離快捷鍵；遊戲輔助接管鏡頭時，這些按鍵會直接調整同一份鏡頭距離。" Style="{StaticResource Caption}" Margin="0,0,0,12"/>
+     <Grid IsEnabled="{Binding MapReveal.CameraEnabled}"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="拉遠鏡頭" Margin="0,0,0,6"/><ComboBox x:Name="mapIncreaseKeyBox" SelectedItem="{Binding MapReveal.IncreaseKey}"/></StackPanel>
+      <StackPanel Grid.Column="2"><TextBlock Text="拉近鏡頭" Margin="0,0,0,6"/><ComboBox x:Name="mapDecreaseKeyBox" SelectedItem="{Binding MapReveal.DecreaseKey}"/></StackPanel>
+     </Grid>
+     <TextBlock Text="每次按鍵鏡頭調整幅度（50–1000）" Margin="0,12,0,6"/>
+     <TextBox x:Name="mapCameraStepBox" IsEnabled="{Binding MapReveal.CameraEnabled}" Text="{Binding MapReveal.CameraStep, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" AutomationProperties.Name="鏡頭調整幅度"/>
+     <TextBlock Text="Plus／Minus 為主鍵盤 +／-；NumPlus／NumMinus 為數字鍵盤 +／-。聊天輸入或遊戲失去焦點時不觸發，鏡頭距離限制為 250–10000。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+    </StackPanel></Border>
+    <Button x:Name="defaultsButton" Content="恢復鏡頭預設值" Click="Defaults_Click" HorizontalAlignment="Left" Margin="0,4,0,0"/>
+   </StackPanel></Border></StackPanel></ScrollViewer></Grid>
+</UserControl>

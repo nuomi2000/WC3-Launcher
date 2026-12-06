@@ -1,0 +1,137 @@
+<UserControl x:Class="war3launcherWPF.LanAssistantPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Loaded="Page_Loaded">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <DockPanel>
+                <Button x:Name="refreshDiagButton" DockPanel.Dock="Right" Content="重新檢測" Click="RefreshDiag_Click" VerticalAlignment="Top" />
+                <WrapPanel VerticalAlignment="Center">
+                    <TextBlock Text="局域網與聯機助手" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <Border Style="{StaticResource HotReloadBadge}" Margin="0,2,0,2">
+                        <TextBlock Text="⚡ 廣播與直連 IP 實時熱加載" Style="{StaticResource HotReloadBadgeText}" />
+                    </Border>
+                </WrapPanel>
+            </DockPanel>
+            <TextBlock Text="解決 Radmin VPN／Tailscale／ZeroTier 多網卡找不到房間問題，提供連接埠與防火牆一鍵檢測修復，並支援房主 IP 單播直連探測。" Style="{StaticResource Caption}" Margin="0,6,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,8,0">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,6">
+                            <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+                                <Button x:Name="copyRoomIpButton" Content="複製房主 IP" Click="CopyRoomIp_Click" IsEnabled="False" Padding="10,3" Margin="0,0,6,0" />
+                                <Button x:Name="addRoomIpToPeerButton" Content="加入直連清單" Click="AddRoomIpToPeer_Click" IsEnabled="False" Padding="10,3" Margin="0,0,6,0" ToolTip="將選取房間的來源 IP 自動填入下方「直連房主 IP 清單」" />
+                                <Button x:Name="scanLanRoomsButton" Content="掃描目前房間" Click="ScanLanRooms_Click" Style="{StaticResource PrimaryButton}" Padding="12,4" />
+                            </WrapPanel>
+                            <ContentControl Content="區域網路／VPN 房間即時探測雷達" Tag="&#xE774;" Style="{StaticResource SectionHeader}" Margin="0" />
+                        </DockPanel>
+                        <TextBlock x:Name="lanRadarStatusText" Text="無須啟動魔獸即可主動向本機區網、虛擬 VPN 網段與下方直連 IP 發送 W3GS 探測封包，列出目前所有等待中的房間。" Style="{StaticResource Caption}" Margin="0,0,0,8" TextWrapping="Wrap" />
+                        <ListView x:Name="roomsListView" SelectionMode="Single" MinHeight="96" MaxHeight="210" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" SelectionChanged="RoomsListView_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="房間名稱" Width="165" DisplayMemberBinding="{Binding CleanRoomName}" />
+                                    <GridViewColumn Header="地圖名稱" Width="155" DisplayMemberBinding="{Binding CleanMapName}" />
+                                    <GridViewColumn Header="房主" Width="105" DisplayMemberBinding="{Binding HostCreator}" />
+                                    <GridViewColumn Header="人數" Width="68" DisplayMemberBinding="{Binding SlotsDisplay}" />
+                                    <GridViewColumn Header="版本" Width="58" DisplayMemberBinding="{Binding VersionDisplay}" />
+                                    <GridViewColumn Header="來源位址" Width="125" DisplayMemberBinding="{Binding EndpointDisplay}" />
+                                    <GridViewColumn Header="延遲" Width="68" DisplayMemberBinding="{Binding LatencyDisplay}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <ContentControl Content="聯機環境健康檢測" Tag="&#xE9D9;" Style="{StaticResource SectionHeader}" />
+                        <Grid Margin="0,2,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Radmin VPN 系統服務" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding RadminStatusText, FallbackValue=檢查中…}" Foreground="{Binding RadminStatusColor}" FontSize="12" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <Button x:Name="toggleRadminInPageButton" Grid.Column="1" Content="{Binding RadminButtonText, FallbackValue=啟動}" Command="{Binding ToggleRadminCommand}" VerticalAlignment="Center" />
+                        </Grid>
+                        <Separator Margin="0,4,0,8" Background="{StaticResource LineBrush}" />
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Text="魔獸局域網連接埠 (UDP 6112)" FontWeight="SemiBold" />
+                            <TextBlock x:Name="udpPortStatusText" Text="正在檢測…" Style="{StaticResource Caption}" Margin="0,3,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Separator Margin="0,4,0,8" Background="{StaticResource LineBrush}" />
+                        <DockPanel>
+                            <Button x:Name="allowFirewallButton" DockPanel.Dock="Right" Content="一鍵放行魔獸防火牆規則" Click="AllowFirewall_Click" Padding="10,4" VerticalAlignment="Center" ToolTip="將目前遊戲目錄下的 War3.exe 與 UDP 6112 加入 Windows 防火牆允許清單（需系統管理員授權）" />
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Text="Windows 防火牆入站規則" FontWeight="SemiBold" />
+                                <TextBlock x:Name="firewallStatusText" Text="正在檢測…" Style="{StaticResource Caption}" Margin="0,3,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <ContentControl Content="本機活動網路與虛擬 VPN 介面" Tag="&#xE839;" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="點擊右側「複製 IP」即可發送給聯機隊友填入下方「直連房間 IP 清單」。" Style="{StaticResource Caption}" Margin="0,0,0,8" />
+                        <ItemsControl x:Name="adaptersItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,6" Background="#FAFFFFFF">
+                                        <DockPanel>
+                                            <Button x:Name="copyAdapterIpButton" DockPanel.Dock="Right" Content="複製 IP" Tag="{Binding Ipv4Address}" Click="CopyAdapterIp_Click" Padding="10,3" VerticalAlignment="Center" />
+                                            <StackPanel Margin="0,0,12,0">
+                                                <WrapPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Kind}" FontWeight="SemiBold" Margin="0,0,8,0" />
+                                                    <TextBlock Text="{Binding Ipv4Address}" FontFamily="Consolas, Segoe UI" FontWeight="Bold" Foreground="#FF1D4ED8" Margin="0,0,10,0" />
+                                                    <TextBlock Text="{Binding Name}" Style="{StaticResource Caption}" VerticalAlignment="Center" />
+                                                </WrapPanel>
+                                                <TextBlock Style="{StaticResource Caption}" Margin="0,3,0,0">
+                                                    <Run Text="子網路遮罩：" /><Run Text="{Binding SubnetMask, Mode=OneWay}" />
+                                                    <Run Text="  ·  網段定向廣播：" /><Run Text="{Binding DirectedBroadcast, Mode=OneWay}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="noAdaptersText" Text="目前未偵測到活動中的 IPv4 網路介面。" Style="{StaticResource Caption}" Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <ContentControl Content="跨網段廣播強化與房主 IP 直連探測" Tag="&#xE704;" Style="{StaticResource SectionHeader}" />
+                        <CheckBox x:Name="lanBroadcastEnhanceBox" Content="啟用多網卡／虛擬 VPN 局域網廣播強化（自動轉發搜尋封包至所有活動網段）" IsChecked="{Binding LanBroadcastEnhance, Mode=TwoWay}" Margin="0,2,0,8" />
+                        <TextBlock Text="當魔獸在「區域網路」搜尋房間時，原生 255.255.255.255 廣播常被 Windows 路由送往實體網卡而漏掉 Radmin VPN／Tailscale 虛擬網卡。啟用後，SodaFat.mix 會自動將房間搜尋封包同步發送至所有活動網段的定向廣播位址。" Style="{StaticResource Caption}" Margin="0,0,0,12" TextWrapping="Wrap" />
+
+                        <DockPanel Margin="0,0,0,6">
+                            <Button x:Name="probePeersButton" DockPanel.Dock="Right" Content="檢測直連清單延遲" Click="ProbePeers_Click" Padding="10,3" VerticalAlignment="Center" ToolTip="對下方填寫的直連 IP 逐一發送 Ping 與 W3GS 房間探測，顯示延遲毫秒數與開房狀態" />
+                            <TextBlock Text="直連房主 IP 清單（選填，每行一個 IPv4，例如 26.12.34.56 或 100.64.1.2:6112）" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,8,0" />
+                        </DockPanel>
+                        <TextBox x:Name="lanPeerIpsBox" Text="{Binding LanPeerIpsText, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" MinHeight="88" MaxHeight="160" VerticalScrollBarVisibility="Auto" FontFamily="Consolas, Microsoft JhengHei UI" TextChanged="LanPeerIpsBox_TextChanged" AutomationProperties.Name="直連房主 IP 清單" />
+                        <TextBlock x:Name="lanPeerValidationText" Foreground="#FFDC2626" FontSize="12" Margin="0,6,0,0" Visibility="Collapsed" TextWrapping="Wrap" />
+                        <Border x:Name="peerProbeResultBorder" Background="#FFF3F7FD" BorderBrush="#FFD2E2FA" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,6,0,0" Visibility="Collapsed">
+                            <TextBlock x:Name="peerProbeResultText" FontSize="12" Foreground="#FF1E3A5F" TextWrapping="Wrap" />
+                        </Border>
+                        <TextBlock Text="即使虛擬網路如 Tailscale／WireGuard 完全不轉發 UDP 廣播，只要填入房主的虛擬 IP（無須重開魔獸，實時熱加載生效），進入魔獸「區域網路」畫面即可直接搜出房主建立的房間！" Style="{StaticResource Caption}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

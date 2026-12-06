@@ -1,0 +1,35 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{C584B164-3182-4DA8-A6CC-B881760EC46B}</ProjectGuid><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>StaticLibrary</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet><UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup><StormSource>$(MSBuildThisFileDirectory)..\StormBreaker\StormMemPoolFix\</StormSource><OutDir>$(MSBuildThisFileDirectory)..\..\artifacts\stormbreaker\$(Configuration)\</OutDir><IntDir>$(OutDir)obj\</IntDir></PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(StormSource);$(StormSource)Dependencies\Detours\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR;STORMBREAKER_PINNED_RUNTIME=1;STORMBREAKER_LARGE_ONLY=1;STORMBREAKER_DEFAULT_NATIVE_SMALL_REPAIR=1;STORMBREAKER_DEFAULT_BACKEND=0;STORMBREAKER_LOCK_MEMORY_BACKEND=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)'=='Release'">NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <LanguageStandard>stdcpp20</LanguageStandard><LanguageStandard_C>stdc17</LanguageStandard_C><ExceptionHandling>Sync</ExceptionHandling><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions><RuntimeLibrary>MultiThreaded</RuntimeLibrary><RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary><Optimization>MaxSpeed</Optimization><WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(StormSource)Base\Logger.cpp" />
+    <ClCompile Include="$(StormSource)Base\LeakProfiler.cpp" />
+    <ClCompile Include="$(StormSource)Base\MemorySafety.cpp" />
+    <ClCompile Include="$(StormSource)Base\Telemetry.cpp" />
+    <ClCompile Include="$(StormSource)Storm\MemoryPool.cpp" />
+    <ClCompile Include="$(StormSource)Storm\StormHook.cpp" />
+    <ClCompile Include="$(StormSource)Storm\StormNativeSmallRepair.cpp" />
+    <ClCompile Include="$(StormSource)Storm\StormOffsets.cpp" />
+    <ClCompile Include="$(StormSource)Storm\StormVersionProfile.cpp" />
+    <ClCompile Include="$(StormSource)Storm\TlsfBackend.cpp" />
+    <ClCompile Include="$(StormSource)Storm\tlsf.c" />
+    <ClCompile Include="EmbeddedEntry.cpp" />
+    <ClCompile Include="$(StormSource)Dependencies\Detours\src\detours.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

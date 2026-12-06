@@ -1,0 +1,11 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration></ItemGroup>
+ <PropertyGroup Label="Globals"><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/>
+ <PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+ <PropertyGroup><OutDir>$(MSBuildThisFileDirectory)..\..\artifacts\tests\stormbreaker\</OutDir><IntDir>$(OutDir)obj\</IntDir></PropertyGroup>
+ <ItemDefinitionGroup><ClCompile><LanguageStandard>stdcpp20</LanguageStandard><ExceptionHandling>Sync</ExceptionHandling><RuntimeLibrary>MultiThreaded</RuntimeLibrary><PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;STORMBREAKER_TESTING;_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR;STORMBREAKER_PINNED_RUNTIME=1;STORMBREAKER_LARGE_ONLY=1;STORMBREAKER_DEFAULT_NATIVE_SMALL_REPAIR=1;STORMBREAKER_DEFAULT_BACKEND=0;STORMBREAKER_LOCK_MEMORY_BACKEND=1;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\plugin\StormBreaker\StormMemPoolFix;$(MSBuildThisFileDirectory)..\..\plugin\StormBreaker\StormMemPoolFix\Dependencies\Detours\src</AdditionalIncludeDirectories><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile><Link><AdditionalDependencies>bcrypt.lib;psapi.lib;user32.lib;version.lib;%(AdditionalDependencies)</AdditionalDependencies></Link></ItemDefinitionGroup>
+ <ItemGroup><ClCompile Include="MemoryGuardIntegrationTests.cpp"/><ClCompile Include="..\..\plugin\StormBreaker\StormMemPoolFix\Storm\StormTakeover.cpp"/><ClCompile Include="..\..\plugin\StormBreaker\StormMemPoolFix\Storm\StormHeapRegistry.cpp"/><ProjectReference Include="..\..\plugin\StormBreakerIntegrated\StormBreakerIntegrated.vcxproj"><Project>{C584B164-3182-4DA8-A6CC-B881760EC46B}</Project><GlobalPropertiesToRemove>OutDir;IntDir</GlobalPropertiesToRemove></ProjectReference></ItemGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+</Project>

@@ -1,0 +1,47 @@
+Third-Party Open-Source Software & Assets Notices
+=================================================
+
+This project is licensed under the MIT License (see the root LICENSE file).
+The following third-party libraries, adapted components, and open-source assets
+are included or statically linked in this repository and retain their respective
+permissive licenses:
+
+1. StormLib (MIT License)
+   - Copyright (c) 1999-2013 Ladislav Zezula
+   - Full text: licenses/StormLib.MIT.txt
+   - Codec notices and integration changes: licenses/StormLib.codec-notices.txt
+   - Bundled zlib 1.2.5: licenses/StormLib.zlib.txt
+   - Bundled bzip2/libbzip2 1.0.5: licenses/StormLib.bzip2.txt
+
+2. StormBreaker (MIT License)
+   - Copyright (c) 2025 Disaster
+   - Full text: licenses/StormBreaker.MIT.txt
+
+3. Two Level Segregated Fit (TLSF) Memory Allocator 3.1 (BSD-3-Clause License)
+   - Copyright (c) 2006-2016 Matthew Conte
+   - Full text: licenses/StormBreaker.TLSF.BSD.txt
+
+4. Lua 5.3 (MIT License)
+   - Copyright (C) 1994-2020 Lua.org, PUC-Rio
+   - Full text: licenses/Lua53.MIT.txt
+
+5. nlohmann/json (MIT License)
+   - Copyright (c) 2013-2025 Niels Lohmann
+   - Full text: licenses/nlohmann-json.MIT.txt
+
+6. Hacker Disassembler Engine 32 C / hde32 (BSD-2-Clause License)
+   - Copyright (c) 2008-2009 Vyacheslav Patkov
+   - Full text: licenses/hde32.BSD-2-Clause.txt
+
+7. d3d8to9 (BSD-2-Clause License)
+   - Copyright (C) 2015 Patrick Mours
+   - Full text: licenses/d3d8to9.BSD-2-Clause.txt
+
+8. Zonciu/War3FixFont (MIT License, adapted in FontWindowNative.cs)
+   - Copyright (c) 2022 Zonciu Liang
+   - Full text: licenses/War3FixFont.MIT.txt
+
+9. Chiron Hei HK Regular / Source Han Sans (SIL Open Font License 1.1)
+   - Built-in Pan-CJK Font (dllloader/dllloader/assets/PanCjkFont.ttf)
+   - Copyright 2023-2026 Tamcy; Based on Source Han Sans, Copyright 2014-2025 Adobe
+   - Full text: licenses/Fonts.OFL-1.1.txt

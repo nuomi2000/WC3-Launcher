@@ -1,0 +1,6 @@
+LIBRARY yd_loader
+EXPORTS
+    PluginName
+    IsConfigParsed
+    Initialize
+    Direct3DCreate8

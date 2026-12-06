@@ -1,0 +1,67 @@
+<UserControl x:Class="war3launcherWPF.CommandHotkeyEditor" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:war3launcherWPF">
+ <UserControl.Resources><ResourceDictionary>
+  <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml"/></ResourceDictionary.MergedDictionaries>
+  <DataTemplate x:Key="CommandBindingTemplate">
+   <Border Style="{StaticResource SlotCard}" Margin="0,0,8,8" Padding="10">
+    <StackPanel>
+     <TextBlock Text="{Binding Slot}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/>
+     <TextBox Text="{Binding Key, UpdateSourceTrigger=PropertyChanged}" local:HotkeyBoxBehavior.Mode="Full" MinWidth="50" ToolTip="直接按鍵／滑鼠側鍵設定（右鍵選單可選滾輪與輔助鍵，按 Backspace／Esc 清空）"/>
+     <CheckBox Content="智能施法" IsChecked="{Binding SmartCast}" Margin="0,8,0,0" FontSize="12"/>
+    </StackPanel>
+   </Border>
+  </DataTemplate>
+ </ResourceDictionary></UserControl.Resources>
+ <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+  <ContentControl Content="逐格改鍵與施法" Tag="&#xE765;" Style="{StaticResource SectionHeader}"/>
+  <TextBlock Text="留白沿用遊戲及原有改鍵。可直接按下鍵盤按鍵、組合鍵或滑鼠中鍵／側鍵自動填入（右鍵選單可選滾輪與輔助鍵，按 Backspace／Esc 清空）。智能施法依每格設定；同頁與物品欄不可重複。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+  <TextBlock Text="滾輪方向沿用舊版設定慣例：WheelDown 是向上滾，WheelUp 是向下滾。輔助鍵可使用鍵盤或滑鼠按鍵，需能持續按住。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+  <CheckBox x:Name="HotkeysHeroesOnlyBox" Content="格位熱鍵僅對英雄生效" IsChecked="{Binding Wfe.HotkeysHeroesOnly}" Margin="0,0,0,10"/>
+  <CheckBox x:Name="EnforceHotkeysBox" Content="強制遊戲輔助快捷鍵" IsChecked="{Binding Wfe.EnforceHotkeys}" Margin="0,0,0,8"/>
+  <TextBlock Text="啟用後，已由遊戲輔助處理的按鍵不再觸發遊戲原有快捷鍵；未綁定按鍵及聊天輸入仍正常。預設關閉，已啟用功能的內部設定變更後實時熱加載生效。" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+  <Grid Margin="0,0,0,6">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <StackPanel>
+    <TextBlock Text="自身施法輔助鍵（留白停用，例如 Ctrl）" Margin="0,0,0,6"/>
+    <TextBox x:Name="SelfCastKeyBox" local:HotkeyBoxBehavior.Mode="Full" Text="{Binding Wfe.SelfCastKey, UpdateSourceTrigger=PropertyChanged}"/>
+   </StackPanel>
+   <StackPanel Grid.Column="2">
+    <TextBlock Text="自動施法切換輔助鍵（留白停用，例如 Alt）" Margin="0,0,0,6"/>
+    <TextBox x:Name="AutocastToggleKeyBox" local:HotkeyBoxBehavior.Mode="Full" Text="{Binding Wfe.AutocastToggleKey, UpdateSourceTrigger=PropertyChanged}"/>
+   </StackPanel>
+  </Grid>
+  <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Margin="0,10,0,0" Padding="0,14,0,0">
+   <StackPanel>
+    <TextBlock Text="技能（左至右、上至下）" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+    <WrapPanel Margin="0,0,0,10">
+     <Button x:Name="abilityPresetQwerButton" Content="英雄技能列 QWER+DF" Click="AbilityPresetQwer_Click" Padding="8,3" FontSize="12" Margin="0,0,6,4" ToolTip="將下排四格設為 Q/W/E/R、中排左二格設為 D/F"/>
+     <Button x:Name="abilitySmartCastAllOnButton" Content="技能全開智能施法" Click="AbilitySmartCastAllOn_Click" Padding="8,3" FontSize="12" Margin="0,0,6,4"/>
+     <Button x:Name="abilitySmartCastAllOffButton" Content="技能全關智能施法" Click="AbilitySmartCastAllOff_Click" Padding="8,3" FontSize="12" Margin="0,0,0,4"/>
+    </WrapPanel>
+    <ItemsControl x:Name="AbilityBindingsControl" ItemsSource="{Binding Wfe.AbilityBindings}" ItemTemplate="{StaticResource CommandBindingTemplate}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+   </StackPanel>
+  </Border>
+  <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Margin="0,6,0,0" Padding="0,14,0,0">
+   <StackPanel>
+    <TextBlock Text="物品欄（左列 7 / 4 / 1，右列 8 / 5 / 2）" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+    <WrapPanel Margin="0,0,0,10">
+     <Button x:Name="itemSmartCastAllOnButton" Content="物品全開智能施法" Click="ItemSmartCastAllOn_Click" Padding="8,3" FontSize="12" Margin="0,0,6,4"/>
+     <Button x:Name="itemSmartCastAllOffButton" Content="物品全關智能施法" Click="ItemSmartCastAllOff_Click" Padding="8,3" FontSize="12" Margin="0,0,0,4"/>
+    </WrapPanel>
+    <ItemsControl x:Name="ItemBindingsControl" ItemsSource="{Binding Wfe.ItemBindings}" ItemTemplate="{StaticResource CommandBindingTemplate}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+   </StackPanel>
+  </Border>
+  <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Margin="0,6,0,0" Padding="0,14,0,0">
+   <StackPanel>
+    <TextBlock Text="技能書／學習" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+    <ItemsControl x:Name="SpellbookBindingsControl" ItemsSource="{Binding Wfe.SpellbookBindings}" ItemTemplate="{StaticResource CommandBindingTemplate}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+   </StackPanel>
+  </Border>
+  <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Margin="0,6,0,0" Padding="0,14,0,0">
+   <StackPanel>
+    <TextBlock Text="商店" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+    <ItemsControl x:Name="ShopBindingsControl" ItemsSource="{Binding Wfe.ShopBindings}" ItemTemplate="{StaticResource CommandBindingTemplate}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+   </StackPanel>
+  </Border>
+  <Button x:Name="ResetCommandHotkeysButton" Content="恢復預設值" Click="Defaults_Click" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+ </StackPanel></Border>
+</UserControl>

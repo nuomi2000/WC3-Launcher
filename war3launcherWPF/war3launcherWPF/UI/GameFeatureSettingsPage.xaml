@@ -1,0 +1,127 @@
+<UserControl x:Class="war3launcherWPF.GameFeatureSettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:war3launcherWPF">
+ <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/war3launcherWPF;component/Themes/Theme.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></UserControl.Resources>
+ <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,16">
+   <DockPanel><Button Content="返回遊戲設定" DockPanel.Dock="Right" Click="Back_Click" VerticalAlignment="Top"/><WrapPanel VerticalAlignment="Center"><TextBlock x:Name="heading" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/><Border Style="{StaticResource HotReloadBadge}" Margin="0,2,8,2"><TextBlock Text="⚡ 子頁實時熱加載" Style="{StaticResource HotReloadBadgeText}"/></Border><Border Style="{StaticResource RestartBadge}" Margin="0,2,0,2"><TextBlock Text="🔄 總開關下次啟動生效" Style="{StaticResource RestartBadgeText}"/></Border></WrapPanel></DockPanel>
+   <TextBlock Text="內置於 SodaFat · 已啟用功能的內部設定變更後實時熱加載生效" Style="{StaticResource Caption}" Margin="0,6,0,0"/>
+  </StackPanel>
+  <ScrollViewer x:Name="contentScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,8,0">
+   <StackPanel x:Name="mapRevealSection" Visibility="Collapsed">
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <CheckBox Content="啟用內置開圖功能" IsChecked="{Binding MapHackEnabled}" Visibility="Collapsed" ToolTip="與主頁相同的功能總開關；下次啟動遊戲生效。"/>
+     <TextBlock Text="支援魔獸 1.27a。沿用 SodaFat.dll 的顯示邏輯，設定保存於啟動器，不需額外 DLL。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="顯示選項" Tag="&#xE890;" Style="{StaticResource SectionHeader}"/>
+     <CheckBox Content="基本開圖（單位與技能資訊）" IsChecked="{Binding MapReveal.RevealUnits}" Margin="0,0,0,10"/>
+     <CheckBox Content="允許點選隱藏單位" IsChecked="{Binding MapReveal.ClickableUnits}" Margin="0,0,0,10"/>
+     <CheckBox Content="顯示敵方地圖信號" IsChecked="{Binding MapReveal.EnemyPings}" Margin="0,0,0,10"/>
+     <CheckBox Content="開放交易／資源查看" IsChecked="{Binding MapReveal.EnableTrade}" Margin="0,0,0,10"/>
+     <CheckBox Content="DotA -ah 相容處理" IsChecked="{Binding MapReveal.DotaAHBypass}"/>
+     <TextBlock Text="預設沿用舊版設定；附加功能可分別關閉。交易／資源查看與「交易顯示」訊息功能是獨立選項。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="進入地圖與迷霧" Tag="&#xE768;" Style="{StaticResource SectionHeader}"/>
+     <CheckBox Content="進入地圖時自動啟用開圖" IsChecked="{Binding MapReveal.StartEnabled}" Margin="0,0,0,10"/>
+     <CheckBox Content="切換時顯示遊戲訊息" IsChecked="{Binding MapReveal.ShowMessages}" Margin="0,0,0,12"/>
+     <TextBlock Text="初始迷霧模式" Margin="0,0,0,6"/>
+     <ComboBox SelectedIndex="{Binding MapReveal.FogMode}"><ComboBoxItem Content="保留原生迷霧"/><ComboBoxItem Content="移除迷霧"/></ComboBox>
+     <TextBlock Text="關閉開圖與離開地圖時會恢復原始指令。切換迷霧快捷鍵僅在開圖啟用時作用。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="快捷鍵與鏡頭" Tag="&#xE765;" Style="{StaticResource SectionHeader}"/>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="開圖開關" Margin="0,0,0,6"/><ComboBox x:Name="mapToggleKeyBox" SelectedItem="{Binding MapReveal.ToggleKey}"/></StackPanel>
+      <StackPanel Grid.Column="2"><TextBlock Text="迷霧切換" Margin="0,0,0,6"/><ComboBox x:Name="mapFogKeyBox" SelectedItem="{Binding MapReveal.FogKey}"/></StackPanel>
+     </Grid>
+     <Button x:Name="mapRevealCameraButton" Content="鏡頭距離與接管設定" Click="Camera_Click" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+    </StackPanel></Border>
+   </StackPanel>
+   <StackPanel x:Name="platformSection" Visibility="Collapsed">
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <CheckBox Content="啟用平台參數模擬" IsChecked="{Binding PlatformLocalValuesEnabled}" Visibility="Collapsed" ToolTip="與主頁相同的功能總開關；下次啟動遊戲生效。"/>
+     <TextBlock Text="供本地遊戲使用，無須修改地圖。未勾選的個別模擬保留平台原始回傳值。" Style="{StaticResource Caption}" Margin="0,8,0,8"/>
+     <Button x:Name="openRpgSavesFromPlatformButton" Content="開啟 RPG 存檔管理器（檢視／備份 dz_w3_plugin.ini 與 Save）" Click="OpenRpgSaves_Click" HorizontalAlignment="Left" Padding="10,4"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="身份與物品" Tag="&#xE77B;" Style="{StaticResource SectionHeader}"/>
+     <CheckBox x:Name="redVipBox" Content="紅 VIP 檢查回傳 true" IsChecked="{Binding PlatformSimulation.RedVip}" Margin="0,0,0,10"/>
+     <CheckBox x:Name="blueVipBox" Content="藍 VIP 檢查回傳 true" IsChecked="{Binding PlatformSimulation.BlueVip}" Margin="0,0,0,10"/>
+     <CheckBox x:Name="mallItemsBox" Content="商城物品檢查回傳 true" IsChecked="{Binding PlatformSimulation.MallItems}"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="舊 11 平台商品資料" Tag="&#xE719;" Style="{StaticResource SectionHeader}"/>
+     <CheckBox x:Name="legacyBillingBox" Content="補足舊平台缺失的商品資料" IsChecked="{Binding PlatformSimulation.LegacyBilling}"/>
+     <StackPanel IsEnabled="{Binding IsChecked, ElementName=legacyBillingBox}" Margin="0,12,0,0">
+      <TextBlock Text="商品數量（1–9999）" Margin="0,0,0,6"/>
+      <TextBox x:Name="legacyItemCountBox" Text="{Binding PlatformSimulation.LegacyItemCount, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" AutomationProperties.Name="舊平台商品數量"/>
+      <TextBlock Text="指定商品 ID（每行一項）" Margin="0,12,0,6"/>
+      <TextBox x:Name="legacyItemKeysBox" Text="{Binding PlatformSimulation.LegacyItemKeys, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" MinHeight="86" MaxHeight="150" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="舊平台商品 ID 清單"/>
+     </StackPanel>
+     <TextBlock Text="ID 留空時補足所有缺失商品；填寫時只補指定 ID。支援 11billing@A～P 的「道具／狀態」資料，已有資料保留原值，不影響其他遊戲快取。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+     <TextBlock Text="只模擬本次遊戲中的商品資料，不連接平台帳號。領取次數與模式條件仍由地圖控制；連線時各端應使用一致設定。" Style="{StaticResource Caption}" Margin="0,6,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="地圖等級" Tag="&#xE8B7;" Style="{StaticResource SectionHeader}"/>
+     <CheckBox x:Name="levelEnabledBox" Content="指定本地地圖等級" IsChecked="{Binding PlatformSimulation.MapLevelEnabled}" Margin="0,0,0,10"/>
+     <TextBox x:Name="levelBox" Text="{Binding PlatformSimulation.MapLevel, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" IsEnabled="{Binding IsChecked, ElementName=levelEnabledBox}" AutomationProperties.Name="本地地圖等級"/>
+     <TextBlock Text="範圍 0–9999，預設 99。" Style="{StaticResource Caption}" Margin="0,6,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="地圖等級排名" Tag="&#xE9D9;" Style="{StaticResource SectionHeader}"/>
+     <ComboBox x:Name="rankModeBox" SelectedValuePath="Tag" SelectedValue="{Binding PlatformSimulation.RankMode, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="排名模式">
+      <ComboBoxItem Tag="off" Content="保留平台原值"/><ComboBoxItem Tag="random" Content="遊戲原生亂數（預設）"/><ComboBoxItem Tag="fixed" Content="指定固定排名"/>
+     </ComboBox>
+     <Grid Margin="0,12,0,0"><Grid.Style><Style TargetType="Grid"><Setter Property="IsEnabled" Value="False"/><Style.Triggers><DataTrigger Binding="{Binding SelectedValue, ElementName=rankModeBox}" Value="random"><Setter Property="IsEnabled" Value="True"/></DataTrigger></Style.Triggers></Style></Grid.Style>
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="隨機排名下限" Margin="0,0,0,6"/><TextBox x:Name="rankMinimumBox" Text="{Binding PlatformSimulation.RankMinimum, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" AutomationProperties.Name="隨機排名下限"/></StackPanel>
+      <StackPanel Grid.Column="2"><TextBlock Text="隨機排名上限" Margin="0,0,0,6"/><TextBox x:Name="rankMaximumBox" Text="{Binding PlatformSimulation.RankMaximum, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" AutomationProperties.Name="隨機排名上限"/></StackPanel>
+     </Grid>
+     <StackPanel Margin="0,12,0,0"><StackPanel.Style><Style TargetType="StackPanel"><Setter Property="IsEnabled" Value="False"/><Style.Triggers><DataTrigger Binding="{Binding SelectedValue, ElementName=rankModeBox}" Value="fixed"><Setter Property="IsEnabled" Value="True"/></DataTrigger></Style.Triggers></Style></StackPanel.Style>
+      <TextBlock Text="固定排名" Margin="0,0,0,6"/><TextBox x:Name="fixedRankBox" Text="{Binding PlatformSimulation.FixedRank, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" AutomationProperties.Name="固定排名"/>
+     </StackPanel>
+     <TextBlock Text="排名範圍 1–1000000；隨機模式預設 1～3。使用遊戲原生亂數，聯機時各端需使用一致設定。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+    </StackPanel></Border>
+    <TextBlock Text="支援指定 JASS／Lua native、VIP／排名轉接與舊 11 平台商品快取。直接寫死結果、使用其他平台資料格式的地圖仍需另外處理。" Style="{StaticResource Caption}" Margin="0,0,0,14"/>
+   </StackPanel>
+   <StackPanel x:Name="tradeSection" Visibility="Collapsed">
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel><CheckBox Content="啟用交易顯示" IsChecked="{Binding ShowTradeEnabled}" Visibility="Collapsed" ToolTip="與主頁相同的功能總開關；下次啟動遊戲生效。"/><TextBlock Text="顯示交易雙方與實際金木數量，不改變交易本身。" Style="{StaticResource Caption}" Margin="0,8,0,0"/></StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="訊息內容" Tag="&#xE8F2;" Style="{StaticResource SectionHeader}"/>
+     <TextBlock Text="訊息前綴" Margin="0,0,0,6"/><TextBox x:Name="tradePrefixBox" Text="{Binding TradeDisplay.Prefix, UpdateSourceTrigger=PropertyChanged}" MaxLength="32" AutomationProperties.Name="交易訊息前綴"/>
+     <TextBlock Text="可留空，最多 32 個字元。" Style="{StaticResource Caption}" Margin="0,6,0,14"/>
+     <CheckBox x:Name="tradeColorsBox" Content="玩家名稱使用玩家顏色" IsChecked="{Binding TradeDisplay.PlayerColors}" Margin="0,0,0,10"/>
+     <CheckBox x:Name="tradeGoldBox" Content="顯示金錢" IsChecked="{Binding TradeDisplay.ShowGold}" Margin="0,0,0,10"/>
+     <CheckBox x:Name="tradeWoodBox" Content="顯示木材" IsChecked="{Binding TradeDisplay.ShowWood}" Margin="0,0,0,10"/>
+     <CheckBox x:Name="tradeZeroBox" Content="隱藏數量為 0 的資源" IsChecked="{Binding TradeDisplay.HideZeroAmounts}"/>
+     <TextBlock Text="至少選擇一種資源；如果隱藏後沒有可顯示的資源，該筆交易不顯示訊息。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="顯示時間" Tag="&#xE823;" Style="{StaticResource SectionHeader}"/>
+     <TextBlock Text="訊息停留秒數" Margin="0,0,0,6"/><TextBox x:Name="tradeDurationBox" Text="{Binding TradeDisplay.DurationSeconds, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" AutomationProperties.Name="交易訊息停留秒數"/>
+     <TextBlock Text="範圍 1–60 秒，預設 8 秒。" Style="{StaticResource Caption}" Margin="0,6,0,0"/>
+    </StackPanel></Border>
+   </StackPanel>
+   <StackPanel x:Name="fullscreenSection" Visibility="Collapsed">
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel><CheckBox Content="啟用全螢幕切換" IsChecked="{Binding FullScreenSwitcherEnabled}" Visibility="Collapsed" ToolTip="與主頁相同的功能總開關；下次啟動遊戲生效。"/><TextBlock Text="只在遊戲位於前景時處理快捷鍵，切回視窗時還原原來的大小與位置。" Style="{StaticResource Caption}" Margin="0,8,0,0"/></StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="快捷鍵與螢幕範圍" Tag="&#xE765;" Style="{StaticResource SectionHeader}"/>
+     <TextBlock Text="切換快捷鍵" Margin="0,0,0,6"/>
+     <ComboBox x:Name="fullscreenShortcutBox" SelectedValuePath="Tag" SelectedValue="{Binding Fullscreen.Shortcut, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="全螢幕快捷鍵">
+      <ComboBoxItem Tag="AltEnter" Content="Alt + Enter（預設）"/><ComboBoxItem Tag="F11" Content="F11"/><ComboBoxItem Tag="F12" Content="F12"/>
+     </ComboBox>
+     <TextBlock Text="F11／F12 不可與已啟用的物品欄改鍵重複；Enter 的聊天操作保持原樣。" Style="{StaticResource Caption}" Margin="0,8,0,12"/><TextBlock Text="自訂切換組合鍵（遊戲輔助啟用時額外支援，留白停用）" Margin="0,0,0,6"/><TextBox x:Name="fullscreenCustomKeyBox" local:HotkeyBoxBehavior.Mode="Full" Text="{Binding Wfe.UtilityWindowModeKey, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="自訂全螢幕切換組合鍵"/><TextBlock Text="支援鍵盤、滑鼠、滾輪與 Ctrl／Alt／Shift 組合，與上方快捷鍵共用同一視窗狀態控制器。" Style="{StaticResource Caption}" Margin="0,6,0,0"/>
+     <CheckBox x:Name="fullscreenWorkAreaBox" Content="保留工作列範圍" IsChecked="{Binding Fullscreen.UseWorkArea}" Margin="0,16,0,0"/>
+     <TextBlock Text="勾選時使用螢幕工作區；未勾選時覆蓋整個螢幕。沿用遊戲目前所在的螢幕。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+     <ContentControl Content="首次返回視窗" Tag="&#xE744;" Style="{StaticResource SectionHeader}"/>
+     <TextBlock Text="工作區大小比例（%）" Margin="0,0,0,6"/><TextBox x:Name="fullscreenPercentBox" Text="{Binding Fullscreen.WindowedPercent, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" AutomationProperties.Name="首次返回視窗的工作區比例"/>
+     <TextBlock Text="範圍 40–100%，預設 75%。只用於遊戲啟動時已全螢幕、沒有原視窗大小可還原的情況；一般切換仍還原原來的視窗。" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+    </StackPanel></Border>
+    <TextBlock Text="啟動時自動全螢幕可在左側「遊戲優化」調整；此處控制手動切換。" Style="{StaticResource Caption}" Margin="0,0,0,14"/>
+   </StackPanel>
+   <Button x:Name="defaultsButton" Content="恢復本頁選項預設值" Click="Defaults_Click" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+  </StackPanel></ScrollViewer>
+ </Grid>
+</UserControl>

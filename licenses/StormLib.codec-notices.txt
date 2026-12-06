@@ -1,0 +1,33 @@
+The built-in MPQ core includes the codecs and support routines shipped in the pinned StormLib source.
+Original notices remain in the corresponding source files.
+
+LZMA SDK 9.11: Igor Pavlov, public domain, as marked in src/lzma/C source headers.
+LibTomCrypt 1.17: Tom St Denis, public domain.
+LibTomMath: Tom St Denis, public domain.
+jenkins/lookup3.c: Bob Jenkins (May 2006), public domain.
+zlib 1.2.5: Jean-loup Gailly and Mark Adler; see StormLib.zlib.txt.
+bzip2/libbzip2 1.0.5: Julian R Seward; see StormLib.bzip2.txt.
+
+StormLib's PKWARE codec implementation:
+Copyright (c) Ladislav Zezula 2003.
+StormLib's adaptive Huffman implementation:
+Copyright (c) Ladislav Zezula 1998-2026; ShadowFlare (BlakFlare@hotmail.com).
+StormLib's sparse codec implementation (src/sparse/sparse.cpp):
+Copyright (c) Ladislav Zezula 1998-2003; ShadowFlare (BlakFlare@hotmail.com).
+StormLib's ADPCM implementation:
+Copyright (c) Ladislav Zezula 2003; original implementation credited to Tom Amigo.
+These StormLib implementation files retain their original headers and are included
+under StormLib's MIT distribution. See StormLib.MIT.txt.
+
+Integration changes in plugin/StormLib/src (10 files):
+- SBaseCommon.cpp: preserve 8-bit Platform, harden LoadMpqTable and raw MD5 chunk bounds.
+- SBaseFileTable.cpp: harden MPQ v3/v4 HET/BET bounds and preserve pseudo-name hashes.
+- SBaseSubTypes.cpp: harden SQP/MPK header and block/hash table bounds.
+- SCompression.cpp: change the default zlib compression level to 8.
+- SFileAddFile.cpp: include StormEditingAdapter.inc for replacement by existing block, harden zero-byte/single-unit/sector-offset recryption, and support thread-local patch-detection suppression.
+- SFileAttributes.cpp: require a complete successful read when loading (attributes).
+- SFileCompactArchive.cpp: recover keys for unknown files via MapEditorRecoverKey and validate patch/sector-offset bounds during compaction.
+- SFileOpenArchive.cpp: guard dangling internal hash entries, UserData header offset, sector shift bounds, and normalize (signature) flags.
+- SFileReadFile.cpp: bound single-unit MPQ/MPK compressed sizes and decryption lengths.
+- SFileVerify.cpp: clear placeholder (signature) MD5 and harden archive range/signature verification bounds.
+The vendored third-party codec sources (adpcm, bzip2, huffman, jenkins, libtomcrypt, libtommath, lzma, pklib, sparse, zlib) are unchanged.
